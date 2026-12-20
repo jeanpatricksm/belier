@@ -4,7 +4,7 @@
   align-items: center;
   gap: 44px 28px;
   overflow: hidden;
-  padding: clamp(100px, 8vw, 124px) var(--margem) clamp(0px, 4vw, 60px);
+  padding: clamp(116px, 8vw, 124px) var(--margem) clamp(0px, 4vw, 60px);
   background: var(--nevoa);
 }
 

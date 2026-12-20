@@ -25,14 +25,12 @@ function Nome() {
   )
 }
 
-/** Cifrão e nome lado a lado, para espaços baixos como o menu. */
+/** Cifrão em cima do nome, sem a frase. O cifrão é menor que no logo principal, para o nome ser lido no menu. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 386 200" aria-hidden="true" className={className}>
-      <path d={cifraoLiso} transform={`translate(41 100) scale(${200 / ALTURA_CIFRAO})`} fill={cores.ouro} />
-      <g transform="translate(114 58)">
-        <Nome />
-      </g>
+    <svg viewBox="-5 -228 277 333" aria-hidden="true" className={className}>
+      <path d={cifraoLiso} transform={`translate(133.5 -126) scale(${204 / ALTURA_CIFRAO})`} fill={cores.ouro} />
+      <Nome />
     </svg>
   )
 }

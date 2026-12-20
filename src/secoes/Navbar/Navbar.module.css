@@ -19,7 +19,7 @@
   gap: 16px;
   box-sizing: border-box;
   max-width: 100%;
-  height: 54px;
+  height: 76px;
   margin: 0 auto;
   pointer-events: auto;
   transition:
@@ -52,7 +52,7 @@
 .marca svg {
   display: block;
   width: auto;
-  height: 48px;
+  height: 76px;
   transition: height var(--curva);
 }
 
@@ -93,8 +93,8 @@
 
 .compacta .capsula {
   max-width: 800px;
-  height: 50px;
-  padding: 0 5px 0 20px;
+  height: 64px;
+  padding: 0 12px 0 28px;
 }
 
 .compacta .capsula::before {
@@ -102,7 +102,7 @@
 }
 
 .compacta .marca svg {
-  height: 42px;
+  height: 50px;
 }
 
 @media (max-width: 820px) {
@@ -115,7 +115,7 @@
   }
 
   .marca svg {
-    height: 44px;
+    height: 70px;
   }
 
   .compacta .capsula {
