@@ -1,8 +1,8 @@
 /** Dados da empresa. */
 export const empresa = {
-  nome: 'Béliers',
+  nome: 'Bélier',
   /** Frase do logo. O desenho dela fica em componentes/frase.ts. */
-  assinatura: 'Correspondente bancário e despachante',
+  assinatura: 'Assessoria financeira',
   ramo: 'Correspondente CAIXA e despachante imobiliário',
   descricao:
     'Correspondente CAIXA e despachante imobiliário em Curitiba, Piçarras e Itumbiara. Você escolhe a casa, a papelada é com a gente.',
