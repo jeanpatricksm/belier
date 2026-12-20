@@ -14,7 +14,10 @@ type Opcoes = {
   aoTocar: () => void
 }
 
-type Arrasto = { xInicial: number; centroInicial: number; xAnterior: number; tempoAnterior: number; velocidade: number; carta?: number }
+/** Quanto o dedo precisa andar de lado para virar arrasto, em px. */
+const FOLGA = 5
+
+type Arrasto = { xInicial: number; yInicial: number; centroInicial: number; xAnterior: number; tempoAnterior: number; velocidade: number; carta?: number }
 
 /** Movimento do leque: mola, arrastar com o dedo ou mouse e passagem automática. */
 export class Leque {
@@ -42,7 +45,7 @@ export class Leque {
     palco.addEventListener('pointerdown', this.aoPegar, { signal })
     palco.addEventListener('pointermove', this.aoArrastar, { signal })
     palco.addEventListener('pointerup', this.aoSoltar, { signal })
-    palco.addEventListener('pointercancel', this.aoSoltar, { signal })
+    palco.addEventListener('pointercancel', this.aoCancelar, { signal })
     this.observador = new ResizeObserver(() => this.desenhar())
     this.observador.observe(palco)
     this.relogio = setInterval(() => {
@@ -115,13 +118,13 @@ export class Leque {
     const carta = (evento.target as Element).closest<HTMLElement>('[data-carta]')?.dataset.carta
     this.arrasto = {
       xInicial: evento.clientX,
+      yInicial: evento.clientY,
       centroInicial: this.centro,
       xAnterior: evento.clientX,
       tempoAnterior: performance.now(),
       velocidade: 0,
       carta: carta === undefined ? undefined : Number(carta),
     }
-    this.opcoes.aoTocar()
     this.opcoes.palco.setPointerCapture(evento.pointerId)
   }
 
@@ -133,25 +136,40 @@ export class Leque {
     arrasto.velocidade = (arrasto.xAnterior - evento.clientX) / passo / Math.max(8, agora - arrasto.tempoAnterior)
     arrasto.xAnterior = evento.clientX
     arrasto.tempoAnterior = agora
-    if (Math.abs(evento.clientX - arrasto.xInicial) <= 5) return
-    cancelAnimationFrame(this.quadro)
-    this.arrastando = true
-    this.velocidade = 0
+    if (!this.arrastando) {
+      const deLado = Math.abs(evento.clientX - arrasto.xInicial)
+      if (deLado <= FOLGA || deLado <= Math.abs(evento.clientY - arrasto.yInicial)) return
+      this.arrastando = true
+      arrasto.xInicial = evento.clientX
+      arrasto.centroInicial = this.centro
+      cancelAnimationFrame(this.quadro)
+      this.velocidade = 0
+      this.opcoes.aoTocar()
+    }
     this.centro = this.alvo = arrasto.centroInicial + (arrasto.xInicial - evento.clientX) / passo
     this.desenhar()
     this.avisarTroca(this.centro)
   }
 
-  private aoSoltar = (evento: PointerEvent) => {
-    const { arrasto } = this
+  private aoSoltar = () => {
+    const { arrasto, arrastando } = this
     if (!arrasto) return
     this.arrasto = null
     this.arrastando = false
-    if (Math.abs(evento.clientX - arrasto.xInicial) > 5) {
+    if (arrastando) {
       const impulso = Math.max(-1.2, Math.min(1.2, arrasto.velocidade * 150))
       this.irPara(Math.round(this.centro + impulso))
     } else if (arrasto.carta !== undefined) {
+      this.opcoes.aoTocar()
       this.andar(distanciaDoCentro(arrasto.carta, this.alvo, this.opcoes.cartas.length))
     }
+  }
+
+  /** O navegador assumiu o gesto para rolar a página: não é clique nem arrasto. */
+  private aoCancelar = () => {
+    const { arrastando } = this
+    this.arrasto = null
+    this.arrastando = false
+    if (arrastando) this.irPara(Math.round(this.centro))
   }
 }
