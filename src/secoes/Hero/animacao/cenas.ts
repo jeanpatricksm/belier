@@ -32,10 +32,10 @@ export function cenaPasta(i: Instante, pecas: Pecas, forma: Forma, { pedido }: M
   transformar(pecas.selo, `translate(0 28) scale(${selo.toFixed(3)} ${(selo / alturaDaFrente).toFixed(3)})`)
 
   pecas.folhas.forEach((folha, n) => {
-    const { sai, desvio, inclinacao, doCartorio } = DOCUMENTOS[n]
+    const { sai, desvio, inclinacao } = DOCUMENTOS[n]
     const u = i.trecho(sai, sai + 0.8)
     const v = suave(u)
-    const origem = doCartorio ? { x: 500, y: 60, giro: 34 } : { x: pedido.x, y: pedido.y + 130, giro: -34 }
+    const origem = { x: pedido.x, y: pedido.y + 130, giro: -34 }
     const x = origem.x + (220 + desvio - origem.x) * v
     // sobe em curva até a altura 120 e cai dentro da pasta, com um pequeno quique
     const curva = (1 - v) ** 2 * origem.y + 2 * (1 - v) * v * 120 + v * v * (296 + n * 5)

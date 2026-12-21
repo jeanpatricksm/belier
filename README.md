@@ -1,8 +1,8 @@
 # Bélier
 
-Página de apresentação da Bélier, correspondente CAIXA e despachante imobiliário em Curitiba, Piçarras e Itumbiara.
+Página de apresentação da Bélier, correspondente CAIXA e assistente documental em Curitiba e Balneário Piçarras.
 
-Página no ar: https://jeanpatricksm.github.io/CREDSAN/
+Página no ar: https://jeanpatricksm.github.io/belier/
 
 Feita com React, TypeScript e Vite.
 

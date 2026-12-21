@@ -1,3 +1,4 @@
+import { EscolhaUnidade } from './componentes/EscolhaUnidade'
 import { Carrossel } from './secoes/Carrossel/Carrossel'
 import { Depoimento } from './secoes/Depoimento/Depoimento'
 import { Duvidas } from './secoes/Duvidas/Duvidas'
@@ -24,6 +25,7 @@ export function App() {
         <Unidades />
       </main>
       <Rodape />
+      <EscolhaUnidade />
     </>
   )
 }

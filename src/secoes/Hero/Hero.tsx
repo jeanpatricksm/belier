@@ -10,7 +10,7 @@ export function Hero() {
         <h1>
           Você escolhe a&nbsp;casa. <em>A papelada é com a gente.</em>
         </h1>
-        <p>Correspondente CAIXA e despachante imobiliário em Curitiba, Piçarras e Itumbiara.</p>
+        <p>Correspondente CAIXA e assistente documental em Curitiba e Balneário Piçarras.</p>
         <div className={estilos.botoes}>
           <Botao href={linkWhatsApp('Quero começar.')}>Começar no WhatsApp</Botao>
           <Botao href="#como" claro>

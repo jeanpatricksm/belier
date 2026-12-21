@@ -43,7 +43,7 @@ export const perfis: Perfil[] = [
   {
     nome: 'Sem tempo',
     frase: 'Não posso passar o dia no cartório.',
-    resposta: 'Como despachante imobiliário, cuidamos de certidões, matrícula e registro por você.',
+    resposta: 'Como assistente documental, cuidamos de certidões, matrícula e registro por você.',
     mensagem: 'Preciso de ajuda com cartório e documentos.',
     Desenho: Cartorio,
     fundo: 'var(--marca-suave)',

@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
-import { CartaoAnalise, CartaoChave, CartaoEscolha, CartaoPasta } from '../secoes/Passos/cartoes'
+import { CartaoEscolha } from '../secoes/Passos/CartaoEscolha'
+import { CartaoAnalise, CartaoChave, CartaoPasta } from '../secoes/Passos/cartoes'
 
 export type Passo = {
   titulo: string
@@ -13,7 +14,7 @@ export const passos: Passo[] = [
   {
     titulo: 'Você conta',
     destaque: 'o que quer fazer.',
-    texto: 'Pelo WhatsApp ou em uma das unidades. Entendemos o seu caso e mostramos as opções que servem para ele.',
+    texto: 'Pelo WhatsApp ou em nossa unidade em Balneário Piçarras. Entendemos o seu caso e mostramos as opções que servem para ele.',
     itens: ['Simulação sem compromisso', 'Comprar pronto ou construir', 'Atendimento com uma pessoa, do início ao fim'],
     Ilustracao: CartaoEscolha,
   },
@@ -27,7 +28,7 @@ export const passos: Passo[] = [
   {
     titulo: 'A CAIXA analisa,',
     destaque: 'você acompanha.',
-    texto: 'O banco avalia o crédito e o imóvel. Respondemos às exigências e avisamos você a cada retorno.',
+    texto: 'O banco analisa o crédito e o imóvel. Respondemos às exigências e avisamos você a cada retorno.',
     itens: ['Aviso a cada passo', 'Exigências respondidas por nós', 'A decisão é sempre da CAIXA'],
     Ilustracao: CartaoAnalise,
   },

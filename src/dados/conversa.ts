@@ -1,5 +1,5 @@
 /** Conversa de exemplo no iPhone. A ordem e os tempos estão em secoes/Hero/animacao/roteiro.ts. */
-export const documentos = ['RG e CPF', 'Comprovante de renda', 'Comprovante de endereço', 'Matrícula do imóvel']
+export const documentos = ['RG e CPF', 'Comprovante de renda', 'Comprovante de endereço']
 
 export const conversa = {
   pedido: 'Oi! Quero comprar um apê.',

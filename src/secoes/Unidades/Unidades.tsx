@@ -9,11 +9,11 @@ export function Unidades() {
           <h2>
             Hoje, sua única tarefa <em>é mandar um oi.</em>
           </h2>
-          <p>Escolha a unidade mais perto. A conversa abre direto no WhatsApp.</p>
+          <p>Atendimento em Curitiba e Balneário Piçarras. A conversa abre direto no WhatsApp.</p>
         </div>
         <div className={estilos.lista}>
           {unidades.map((unidade) => (
-            <a key={unidade.cidade} href={linkWhatsApp(undefined, unidade)}>
+            <a key={unidade.cidade} href={linkWhatsApp(undefined, unidade)} data-unidade={unidade.cidade}>
               <span>
                 <b>{unidade.cidade}</b>
                 <small>{unidade.estado}</small>

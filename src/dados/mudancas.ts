@@ -4,6 +4,4 @@ export type Mudanca = { antes: string; depois: string }
 export const mudancas: Mudanca[] = [
   { antes: 'Descobrir no balcão o documento que faltou', depois: 'A lista certa desde a primeira conversa' },
   { antes: 'Ligar para saber em que pé está', depois: 'Um aviso a cada passo' },
-  { antes: 'Uma fila no banco, outra no cartório', depois: 'Uma equipe só para os dois' },
-  { antes: 'Palavras que ninguém explica', depois: 'Tudo dito em português claro' },
 ]

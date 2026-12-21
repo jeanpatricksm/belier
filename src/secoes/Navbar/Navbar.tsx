@@ -1,15 +1,8 @@
 import { useEffect, useState } from 'react'
 import { classes } from '../../componentes/classes'
 import { Logo } from '../../componentes/Logo'
-import { empresa } from '../../dados/empresa'
+import { empresa, linksMenu } from '../../dados/empresa'
 import estilos from './Navbar.module.css'
-
-const links = [
-  { href: '#como', texto: 'Como funciona' },
-  { href: '#servicos', texto: 'Serviços' },
-  { href: '#duvidas', texto: 'Dúvidas' },
-  { href: '#unidades', texto: 'Unidades' },
-]
 
 /** Solta no topo; ao rolar, os itens se juntam em uma cápsula compacta. */
 export function Navbar() {
@@ -29,7 +22,7 @@ export function Navbar() {
           <Logo />
         </a>
         <nav className={estilos.links} aria-label="Principal">
-          {links.map(({ href, texto }) => (
+          {linksMenu.map(({ href, texto }) => (
             <a key={href} href={href}>
               {texto}
             </a>

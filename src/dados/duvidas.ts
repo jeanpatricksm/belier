@@ -16,7 +16,7 @@ export const duvidas: Duvida[] = [
       'Não, e desconfie de quem prometer isso. A CAIXA analisa o crédito e o imóvel. O nosso papel é enviar um processo completo e correto.',
   },
   {
-    pergunta: 'O que faz um despachante imobiliário?',
+    pergunta: 'O que faz um assistente documental?',
     resposta: 'Cuida da parte de cartório e prefeitura: certidões, matrícula, escritura e registro do imóvel.',
   },
 ]

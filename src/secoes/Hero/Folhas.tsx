@@ -18,7 +18,7 @@ function Linhas({ linhas }: { linhas: [number, number, number, string][] }) {
   return linhas.map(([x, y, largura, cor]) => <rect key={`${x},${y}`} x={x} y={y} width={largura} height="6" rx="3" fill={cor} />)
 }
 
-/** Os quatro documentos que entram na pasta, na mesma ordem de dados/conversa.ts. */
+/** Os três documentos que entram na pasta, na mesma ordem de dados/conversa.ts. */
 export function Folhas() {
   return (
     <>
@@ -40,16 +40,6 @@ export function Folhas() {
         <path d="M-30-64a17 17 0 0 1 17 17c0 12-17 28-17 28s-17-16-17-28a17 17 0 0 1 17-17z" fill={ouro} />
         <circle cx="-30" cy="-47" r="6" fill="#fff" />
         <Linhas linhas={[[0, -58, 46, marca], [0, -45, 34, marcaClara], [0, -32, 42, marcaClara], [-48, -6, 94, marcaClara], [-48, 8, 62, marcaClara]]} />
-      </Folha>
-      {/* matrícula do imóvel, com o selo do cartório */}
-      <Folha>
-        <Linhas linhas={[[-48, -60, 64, marca], [-48, -46, 94, marcaClara], [-48, -33, 58, marcaClara], [-48, -20, 52, marcaClara], [-48, -6, 94, marcaClara]]} />
-        <g transform="translate(32 -26)">
-          <path d="M-9 8-13 30-4 24 0 30 4 24 13 30 9 8z" fill={marcaMedia} />
-          <circle r="17" fill={ouro} />
-          <circle r="11.5" fill="none" stroke={ouroClaro} strokeWidth="2.5" />
-          <path d="m-5 0 4 4 7-8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
       </Folha>
     </>
   )

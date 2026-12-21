@@ -46,12 +46,11 @@ export const MENSAGENS = [
   { entra: 15.2 },
 ]
 
-/** Quando cada documento sai do celular e como ele fica dentro da pasta. O último vem do cartório, pela direita. */
+/** Quando cada documento sai do celular e como ele fica dentro da pasta. */
 export const DOCUMENTOS = [
   { sai: 4.1, desvio: -52, inclinacao: -11 },
-  { sai: 4.95, desvio: 34, inclinacao: 7 },
-  { sai: 5.8, desvio: -14, inclinacao: -4 },
-  { sai: 6.65, desvio: 58, inclinacao: 13, doCartorio: true },
+  { sai: 5.15, desvio: 50, inclinacao: 10 },
+  { sai: 6.2, desvio: -4, inclinacao: -3 },
 ]
 
 export const ESTACOES = [
