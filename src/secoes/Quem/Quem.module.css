@@ -1,0 +1,53 @@
+.secao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 36px clamp(36px, 6vw, 96px);
+  padding: clamp(84px, 9vw, 140px) var(--margem) 0;
+}
+
+.simbolo {
+  display: flex;
+  flex: 1 1 320px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(32px, 4.5vw, 64px);
+  border-radius: 32px;
+  background: var(--marca);
+}
+
+.simbolo svg {
+  width: auto;
+  height: clamp(200px, 24vw, 330px);
+}
+
+.texto {
+  display: flex;
+  flex: 1.2 1 380px;
+  flex-direction: column;
+  gap: 18px;
+  min-width: min(100%, 280px);
+}
+
+.texto p {
+  max-width: 31em;
+  margin: 0;
+  color: var(--texto);
+}
+
+.texto .apresentacao {
+  max-width: 21em;
+  margin-top: 6px;
+  color: var(--marca);
+  font: 400 clamp(23px, 2.1vw, 30px) / 1.28 var(--serifa);
+  letter-spacing: -0.015em;
+}
+
+.texto a {
+  align-self: flex-start;
+  color: var(--marca);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}

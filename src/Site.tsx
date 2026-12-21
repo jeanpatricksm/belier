@@ -1,9 +1,21 @@
 import { StrictMode } from 'react'
 import { App } from './App'
-import type { Guia } from './dados/guias'
+import { guias } from './dados/guias'
+import { quem } from './dados/quem'
 import { PaginaGuia } from './PaginaGuia'
+import { PaginaQuem } from './PaginaQuem'
 
-/** Escolhe a página: a de um assunto (dados/guias.ts) ou a inicial. */
-export function Site({ guia }: { guia?: Guia }) {
-  return <StrictMode>{guia ? <PaginaGuia guia={guia} /> : <App />}</StrictMode>
+function Pagina({ slug }: { slug?: string }) {
+  if (slug === quem.slug) return <PaginaQuem />
+  const guia = guias.find((guia) => guia.slug === slug)
+  return guia ? <PaginaGuia guia={guia} /> : <App />
+}
+
+/** Escolhe a página pelo endereço (dados/paginas.ts). Sem `slug`, é a inicial. */
+export function Site({ slug }: { slug?: string }) {
+  return (
+    <StrictMode>
+      <Pagina slug={slug} />
+    </StrictMode>
+  )
 }

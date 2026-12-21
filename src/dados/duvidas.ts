@@ -10,7 +10,7 @@ export type Duvida = {
 
 const [picarras, curitiba] = unidades
 /** Telefone que não quebra em duas linhas. */
-const numero = ({ telefone }: Unidade) => telefone.replace(' ', '\u00a0')
+export const numero = ({ telefone }: Unidade) => telefone.replace(' ', '\u00a0')
 
 const lista = new Intl.ListFormat('pt-BR')
 

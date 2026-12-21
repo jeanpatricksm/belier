@@ -1,6 +1,8 @@
 import { empresa, horario, regiao, unidades, type Unidade } from './dados/empresa'
 import { guias, type Guia } from './dados/guias'
-import { servicos } from './dados/servicos'
+import { paginas } from './dados/paginas'
+import { quem } from './dados/quem'
+import { documental, servicos } from './dados/servicos'
 
 const { site } = empresa
 const idEmpresa = `${site}#empresa`
@@ -14,11 +16,6 @@ const cidade = ({ cidade, estado }: Unidade) => ({
 
 /** A cidade da unidade e as vizinhas que ela atende. */
 const cidadesDe = (unidade: Unidade) => [cidade(unidade), ...regiao.map((nome) => cidade({ ...unidade, cidade: nome }))]
-
-const documental = {
-  titulo: 'Assistência documental para imóveis',
-  texto: 'Certidões, matrícula, escritura e registro do imóvel em cartório e prefeitura.',
-}
 
 /** Ficha de uma página de assunto: diz qual serviço ela explica e que quem faz é a Bélier. */
 function fichaDoGuia({ slug, titulo, resumo, chamada, destaque }: Guia) {
@@ -45,8 +42,21 @@ function fichaDoGuia({ slug, titulo, resumo, chamada, destaque }: Guia) {
   ]
 }
 
+/** Ficha da página "Quem é a Bélier". */
+const fichaDeQuem = {
+  '@type': 'AboutPage',
+  '@id': `${site}${quem.slug}/`,
+  url: `${site}${quem.slug}/`,
+  name: quem.titulo,
+  description: quem.resumo,
+  inLanguage: 'pt-BR',
+  isPartOf: { '@id': `${site}#site` },
+  mainEntity: { '@id': idEmpresa },
+}
+
 /** Ficha da empresa em JSON-LD (schema.org), que o Google, o Bing e as IAs leem. Só repete o que já está na página. */
-export function fichaDaEmpresa(guia?: Guia) {
+export function fichaDaEmpresa(slug?: string) {
+  const guia = guias.find((guia) => guia.slug === slug)
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -86,9 +96,10 @@ export function fichaDaEmpresa(guia?: Guia) {
       ...unidades
         .filter(({ endereco }) => endereco)
         .map((unidade) => ({
-          '@type': 'LocalBusiness',
+          '@type': 'FinancialService',
           '@id': `${site}#${unidade.uf.toLowerCase()}`,
           name: empresa.nome,
+          alternateName: empresa.outrosNomes,
           url: site,
           image: `${site}img/capa.jpg`,
           telephone: telefone(unidade),
@@ -111,6 +122,7 @@ export function fichaDaEmpresa(guia?: Guia) {
           },
         })),
       ...(guia ? fichaDoGuia(guia) : []),
+      ...(slug === quem.slug ? [fichaDeQuem] : []),
     ],
   }
 }
@@ -124,6 +136,6 @@ Sitemap: ${site}sitemap.xml
 
 export const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', ...guias.map(({ slug }) => `${slug}/`)].map((pagina) => `  <url><loc>${site}${pagina}</loc></url>`).join('\n')}
+${['', ...paginas.map(({ slug }) => `${slug}/`)].map((pagina) => `  <url><loc>${site}${pagina}</loc></url>`).join('\n')}
 </urlset>
 `

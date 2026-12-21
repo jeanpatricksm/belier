@@ -1,32 +1,17 @@
 import { Botao } from '../../componentes/Botao'
-import { Fonte } from '../../componentes/Fonte'
 import { ListaChecada } from '../../componentes/ListaChecada'
 import { Titulo } from '../../componentes/Titulo'
 import { linkWhatsApp } from '../../dados/empresa'
 import type { Guia as DadosGuia } from '../../dados/guias'
+import { Abertura } from '../Abertura/Abertura'
 import estilos from './Guia.module.css'
 
 /** O conteúdo de uma página de assunto: resposta direta, números, passos e documentos. */
-export function Guia({ chamada, destaque, abertura, botao, mensagem, fatos, fonte, passos, separe }: DadosGuia) {
+export function Guia(guia: DadosGuia) {
+  const { mensagem, passos, separe } = guia
   return (
     <>
-      <section id="inicio" className={estilos.abertura}>
-        <h1>
-          {chamada} <em>{destaque}</em>
-        </h1>
-        <p>{abertura}</p>
-        <Botao href={linkWhatsApp(mensagem)}>{botao}</Botao>
-        <dl className={estilos.fatos}>
-          {fatos.map(({ nome, texto }) => (
-            <div key={nome}>
-              <dt>{nome}</dt>
-              <dd>{texto}</dd>
-            </div>
-          ))}
-        </dl>
-        {fonte && <Fonte href={fonte} />}
-      </section>
-
+      <Abertura {...guia} />
       <section id="passos" className={estilos.caminho}>
         <div>
           <Titulo destaque="passo a passo">Como funciona,</Titulo>

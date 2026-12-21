@@ -60,3 +60,10 @@ export const servicos: Servico[] = [
     Desenho: Cartao,
   },
 ]
+
+/** Serviço que não tem aba própria na página inicial. */
+export const documental: Pick<Servico, 'titulo' | 'texto' | 'paginas'> = {
+  titulo: 'Assistência documental para imóveis',
+  texto: 'Certidões, matrícula, escritura e registro do imóvel em cartório e prefeitura.',
+  paginas: ['documentacao-imovel-balneario-picarras'],
+}

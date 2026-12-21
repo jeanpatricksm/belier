@@ -1,6 +1,6 @@
 import { Logo } from '../../componentes/Logo'
 import { canaisCaixa, empresa, horario, linkWhatsApp, linksMenu, unidades } from '../../dados/empresa'
-import { guias } from '../../dados/guias'
+import { paginas } from '../../dados/paginas'
 import estilos from './Rodape.module.css'
 
 /** Rodapé padrão com marca compacta, navegação e contato. Fora da página inicial, `raiz` é "/". */
@@ -23,7 +23,7 @@ export function Rodape({ raiz = '' }: { raiz?: string }) {
                 <a href={raiz + href}>{texto}</a>
               </li>
             ))}
-            {guias.map(({ slug, link }) => (
+            {paginas.map(({ slug, link }) => (
               <li key={slug}>
                 <a href={`/${slug}/`}>{link}</a>
               </li>
