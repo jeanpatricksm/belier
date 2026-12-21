@@ -1,22 +1,18 @@
 import { regiao, unidades, type Unidade } from './empresa'
+import { caixa } from './fontes'
 
 export type Duvida = {
   pergunta: string
   resposta: string
-  /** Página da CAIXA de onde veio a regra. Conferir de tempos em tempos e atualizar a data em `conferidoEm`. */
+  /** Página da CAIXA de onde veio a regra (dados/fontes.ts). */
   fonte?: string
 }
-
-/** Quando as regras com `fonte` foram conferidas no site da CAIXA. */
-export const conferidoEm = 'dezembro de 2026'
 
 const [picarras, curitiba] = unidades
 /** Telefone que não quebra em duas linhas. */
 const numero = ({ telefone }: Unidade) => telefone.replace(' ', '\u00a0')
 
 const lista = new Intl.ListFormat('pt-BR')
-
-const caixa = 'https://www.caixa.gov.br/voce/habitacao'
 
 export const duvidas: Duvida[] = [
   {
@@ -46,19 +42,19 @@ export const duvidas: Duvida[] = [
     pergunta: 'Quanto da minha renda pode ir para a parcela?',
     resposta:
       'Na CAIXA, a parcela do financiamento pode ser de até 30% da renda bruta da família. Na simulação você vê o valor para o seu caso.',
-    fonte: `${caixa}/financiamento-de-imoveis/Paginas/default.aspx`,
+    fonte: caixa.compra,
   },
   {
     pergunta: 'Posso usar o FGTS para comprar o imóvel?',
     resposta:
       'Sim, como parte do pagamento, quando você e o imóvel se enquadram nas regras do FGTS. Conferimos isso com você antes de enviar o processo.',
-    fonte: `${caixa}/financiamento-de-imoveis/Paginas/default.aspx`,
+    fonte: caixa.compra,
   },
   {
     pergunta: 'Dá para financiar a construção no meu terreno?',
     resposta:
       'Sim. A CAIXA financia até 80% da construção da casa própria, com prazo de até 35 anos. O dinheiro é liberado conforme a obra avança.',
-    fonte: `${caixa}/construcao/Paginas/default.aspx`,
+    fonte: caixa.construcao,
   },
   {
     pergunta: 'A aprovação é garantida?',

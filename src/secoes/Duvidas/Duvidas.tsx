@@ -1,16 +1,17 @@
+import { Fonte } from '../../componentes/Fonte'
 import { Titulo } from '../../componentes/Titulo'
-import { conferidoEm, duvidas } from '../../dados/duvidas'
+import { duvidas, type Duvida } from '../../dados/duvidas'
 import { cores } from '../../estilos/cores'
 import estilos from './Duvidas.module.css'
 
-export function Duvidas() {
+export function Duvidas({ lista = duvidas }: { lista?: Duvida[] }) {
   return (
     <section id="duvidas" className={estilos.secao}>
       <div className={estilos.titulo}>
         <Titulo destaque="de começar">Antes</Titulo>
       </div>
       <div className={estilos.lista}>
-        {duvidas.map(({ pergunta, resposta, fonte }, i) => (
+        {lista.map(({ pergunta, resposta, fonte }, i) => (
           <details key={pergunta} open={i === 0}>
             <summary>
               <span>{pergunta}</span>
@@ -21,11 +22,9 @@ export function Duvidas() {
             </summary>
             <p>{resposta}</p>
             {fonte && (
-              <p className={estilos.fonte}>
-                <a href={fonte} target="_blank" rel="noopener noreferrer">
-                  Fonte: site da CAIXA, {conferidoEm}
-                </a>
-              </p>
+              <div className={estilos.fonte}>
+                <Fonte href={fonte} />
+              </div>
             )}
           </details>
         ))}

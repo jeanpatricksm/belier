@@ -4,8 +4,8 @@ import { Logo } from '../../componentes/Logo'
 import { empresa, linksMenu } from '../../dados/empresa'
 import estilos from './Navbar.module.css'
 
-/** Solta no topo; ao rolar, os itens se juntam em uma cápsula compacta. */
-export function Navbar() {
+/** Solta no topo; ao rolar, os itens se juntam em uma cápsula compacta. Fora da página inicial, `raiz` é "/". */
+export function Navbar({ raiz = '' }: { raiz?: string }) {
   const [compacta, setCompacta] = useState(false)
 
   useEffect(() => {
@@ -18,12 +18,12 @@ export function Navbar() {
   return (
     <header className={classes(estilos.barra, compacta && estilos.compacta)}>
       <div className={estilos.capsula}>
-        <a className={estilos.marca} href="#inicio" aria-label={`${empresa.nome}, início`}>
+        <a className={estilos.marca} href={raiz || '#inicio'} aria-label={`${empresa.nome}, início`}>
           <Logo />
         </a>
         <nav className={estilos.links} aria-label="Principal">
           {linksMenu.map(({ href, texto }) => (
-            <a key={href} href={href}>
+            <a key={href} href={raiz + href}>
               {texto}
             </a>
           ))}

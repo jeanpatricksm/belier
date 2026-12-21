@@ -1,0 +1,10 @@
+.fonte {
+  margin: 0;
+  color: var(--texto);
+  font-size: 14px;
+}
+
+.fonte a {
+  color: inherit;
+  text-underline-offset: 3px;
+}

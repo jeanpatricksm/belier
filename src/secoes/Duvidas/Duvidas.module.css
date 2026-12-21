@@ -40,19 +40,14 @@
   flex: none;
 }
 
-.lista p {
+.lista details > p {
   max-width: 38em;
   margin: 0;
   padding: 0 0 26px;
   color: var(--texto);
 }
 
-.lista .fonte {
+.fonte {
   margin-top: -14px;
-  font-size: 14px;
-}
-
-.fonte a {
-  color: inherit;
-  text-underline-offset: 3px;
+  padding-bottom: 26px;
 }

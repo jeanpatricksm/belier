@@ -91,3 +91,16 @@
 .botao {
   margin-top: 12px;
 }
+
+.paginas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 16px;
+}
+
+.paginas a {
+  color: var(--marca);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}

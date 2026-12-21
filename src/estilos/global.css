@@ -18,6 +18,8 @@
   --ouro: #d4a544;
   --ouro-claro: #f0d490;
   --ouro-texto: #9c7015;
+  /* para letras pequenas, que precisam de mais contraste */
+  --ouro-escuro: #8a6212;
   --creme-fundo: #faf1e0;
 
   --serifa: 'Newsreader', Georgia, serif;

@@ -1,17 +1,13 @@
-import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import { App } from './App'
+import { guias } from './dados/guias'
+import { Site } from './Site'
 import './estilos/global.css'
 
 const raiz = document.getElementById('raiz')
 if (!raiz) throw new Error('Faltou o elemento #raiz no index.html')
 
-const pagina = (
-  <StrictMode>
-    <App />
-  </StrictMode>
-)
+const site = <Site guia={guias.find(({ slug }) => window.location.pathname.split('/').includes(slug))} />
 
 // No site publicado a página já vem pronta no HTML; no desenvolvimento ela é montada aqui.
-if (raiz.firstElementChild) hydrateRoot(raiz, pagina)
-else createRoot(raiz).render(pagina)
+if (raiz.firstElementChild) hydrateRoot(raiz, site)
+else createRoot(raiz).render(site)

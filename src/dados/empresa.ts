@@ -42,6 +42,9 @@ export type Unidade = {
   /** Endereço que aparece no rodapé, para quem atende presencialmente. */
   endereco?: string
   cep?: string
+  /** Perfil da unidade no Google Maps. */
+  mapa?: string
+  posicao?: { latitude: number; longitude: number }
 }
 
 export const unidades: [Unidade, ...Unidade[]] = [
@@ -53,6 +56,8 @@ export const unidades: [Unidade, ...Unidade[]] = [
     whatsapp: '5547992205244',
     endereco: 'Rua São Francisco, 11 - Centro',
     cep: '88380-000',
+    mapa: 'https://www.google.com/maps?cid=13009558195778634059',
+    posicao: { latitude: -26.76004, longitude: -48.67478 },
   },
   { cidade: 'Curitiba', estado: 'Paraná', uf: 'PR', telefone: '(41) 9719-1103', whatsapp: '554197191103' },
 ]

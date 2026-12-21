@@ -4,6 +4,7 @@ import { Casa } from '../desenhos/Casa'
 import { Holerite } from '../desenhos/Holerite'
 import { Plano } from '../desenhos/Plano'
 import { Seguro } from '../desenhos/Seguro'
+import { guias } from './guias'
 
 export type Servico = {
   aba: string
@@ -11,6 +12,8 @@ export type Servico = {
   texto: string
   separe: string[]
   mensagem: string
+  /** Páginas de dados/guias.ts que explicam esse serviço. */
+  paginas?: string[]
   Desenho: ComponentType
 }
 
@@ -21,6 +24,7 @@ export const servicos: Servico[] = [
     texto: 'Para comprar pronto, novo ou usado, e para construir no seu terreno.',
     separe: ['RG e CPF', 'Comprovante de renda', 'Comprovante de endereço', 'Documentos do imóvel'],
     mensagem: 'Quero saber sobre financiamento habitacional.',
+    paginas: guias.map(({ slug }) => slug),
     Desenho: Casa,
   },
   {
@@ -43,7 +47,7 @@ export const servicos: Servico[] = [
     aba: 'Consignado',
     titulo: 'Crédito consignado',
     texto: 'A parcela é descontada direto do salário ou do benefício.',
-    separe: ['RG e CPF', 'Contracheque ou extrato do benefício'],
+    separe: ['RG e CPF', 'Comprovante de endereço', 'Contracheque ou extrato do benefício'],
     mensagem: 'Quero saber sobre crédito consignado.',
     Desenho: Holerite,
   },

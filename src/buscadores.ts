@@ -1,4 +1,5 @@
 import { empresa, horario, regiao, unidades, type Unidade } from './dados/empresa'
+import { guias, type Guia } from './dados/guias'
 import { servicos } from './dados/servicos'
 
 const { site } = empresa
@@ -11,13 +12,41 @@ const cidade = ({ cidade, estado }: Unidade) => ({
   containedInPlace: { '@type': 'State', name: estado },
 })
 
+/** A cidade da unidade e as vizinhas que ela atende. */
+const cidadesDe = (unidade: Unidade) => [cidade(unidade), ...regiao.map((nome) => cidade({ ...unidade, cidade: nome }))]
+
 const documental = {
   titulo: 'Assistência documental para imóveis',
   texto: 'Certidões, matrícula, escritura e registro do imóvel em cartório e prefeitura.',
 }
 
-/** Ficha da empresa no formato schema.org, que o Google, o Bing e as IAs leem. Só repete o que já está na página. */
-export function fichaDaEmpresa() {
+/** Ficha de uma página de assunto: diz qual serviço ela explica e que quem faz é a Bélier. */
+function fichaDoGuia({ slug, titulo, resumo, chamada, destaque }: Guia) {
+  const url = `${site}${slug}/`
+  return [
+    {
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: titulo,
+      description: resumo,
+      inLanguage: 'pt-BR',
+      isPartOf: { '@id': `${site}#site` },
+      mainEntity: { '@id': `${url}#servico` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${url}#servico`,
+      name: `${chamada} ${destaque.replace('.', '')}`,
+      description: resumo,
+      provider: { '@id': idEmpresa },
+      areaServed: cidadesDe(unidades[0]),
+    },
+  ]
+}
+
+/** Ficha da empresa em JSON-LD (schema.org), que o Google, o Bing e as IAs leem. Só repete o que já está na página. */
+export function fichaDaEmpresa(guia?: Guia) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -63,7 +92,9 @@ export function fichaDaEmpresa() {
           image: `${site}img/capa.jpg`,
           telephone: telefone(unidade),
           parentOrganization: { '@id': idEmpresa },
-          areaServed: [cidade(unidade), ...regiao.map((nome) => cidade({ ...unidade, cidade: nome }))],
+          areaServed: cidadesDe(unidade),
+          hasMap: unidade.mapa,
+          geo: { '@type': 'GeoCoordinates', ...unidade.posicao },
           openingHoursSpecification: horario.turnos.map((turno) => ({
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
@@ -78,6 +109,7 @@ export function fichaDaEmpresa() {
             addressCountry: 'BR',
           },
         })),
+      ...(guia ? fichaDoGuia(guia) : []),
     ],
   }
 }
@@ -91,6 +123,6 @@ Sitemap: ${site}sitemap.xml
 
 export const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${site}</loc></url>
+${['', ...guias.map(({ slug }) => `${slug}/`)].map((pagina) => `  <url><loc>${site}${pagina}</loc></url>`).join('\n')}
 </urlset>
 `

@@ -12,7 +12,7 @@ const letras = [
   { x: 237, traco: 'M0 100V0H14Q30 0 30 15V36Q30 51 14 51H0M13 51Q30 51 30 67V100' },
 ]
 
-/** As letras do nome, com 100 de altura e 267 de largura, sem contar o traço. */
+/** As letras do nome, com 100 de altura e 267 de largura, sem contar o traço. Os logos deixam uma folga dos lados, senão o R sai cortado. */
 function Nome() {
   return (
     <g fill="none" stroke={cores.marca} strokeWidth="10" strokeLinejoin="round" strokeLinecap="round">
@@ -28,7 +28,7 @@ function Nome() {
 /** Cifrão em cima do nome, sem a frase. O cifrão é menor que no logo principal, para o nome ser lido no menu. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <svg viewBox="-5 -228 277 333" aria-hidden="true" className={className}>
+    <svg viewBox="-11 -228 289 333" overflow="visible" aria-hidden="true" className={className}>
       <path d={cifraoLiso} transform={`translate(133.5 -126) scale(${204 / ALTURA_CIFRAO})`} fill={cores.ouro} />
       <Nome />
     </svg>
@@ -38,7 +38,7 @@ export function Logo({ className }: { className?: string }) {
 /** O logo principal: cifrão em cima, nome e frase embaixo. Para larguras a partir de uns 150px. */
 export function LogoCompleto({ className }: { className?: string }) {
   return (
-    <svg viewBox="-5 -477 277 617" role="img" aria-label={`${empresa.nome}, ${empresa.assinatura}`} className={className}>
+    <svg viewBox="-11 -477 289 617" overflow="visible" role="img" aria-label={`${empresa.nome}, ${empresa.assinatura}`} className={className}>
       <path d={cifrao} transform={`translate(133.5 -269.5) scale(${414.5 / ALTURA_CIFRAO})`} fill={cores.ouro} />
       <Nome />
       <path d={frase} fill={cores.marca} />

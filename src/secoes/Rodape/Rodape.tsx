@@ -1,14 +1,15 @@
 import { Logo } from '../../componentes/Logo'
 import { canaisCaixa, empresa, horario, linkWhatsApp, linksMenu, unidades } from '../../dados/empresa'
+import { guias } from '../../dados/guias'
 import estilos from './Rodape.module.css'
 
-/** Rodapé padrão com marca compacta, navegação e contato. */
-export function Rodape() {
+/** Rodapé padrão com marca compacta, navegação e contato. Fora da página inicial, `raiz` é "/". */
+export function Rodape({ raiz = '' }: { raiz?: string }) {
   return (
     <footer className={estilos.rodape}>
       <div className={estilos.grade}>
         <div className={estilos.marca}>
-          <a className={estilos.logo} href="#inicio" aria-label={`${empresa.nome}, início`}>
+          <a className={estilos.logo} href={raiz || '#inicio'} aria-label={`${empresa.nome}, início`}>
             <Logo />
           </a>
           <p>{empresa.descricao}</p>
@@ -19,7 +20,12 @@ export function Rodape() {
           <ul>
             {linksMenu.map(({ href, texto }) => (
               <li key={href}>
-                <a href={href}>{texto}</a>
+                <a href={raiz + href}>{texto}</a>
+              </li>
+            ))}
+            {guias.map(({ slug, link }) => (
+              <li key={slug}>
+                <a href={`/${slug}/`}>{link}</a>
               </li>
             ))}
           </ul>
@@ -32,7 +38,11 @@ export function Rodape() {
               <b>
                 {unidade.cidade} - {unidade.uf}
               </b>
-              {unidade.endereco && <span>{unidade.endereco}</span>}
+              {unidade.endereco && (
+                <a href={unidade.mapa} target="_blank" rel="noopener noreferrer">
+                  {unidade.endereco}
+                </a>
+              )}
               <a href={linkWhatsApp(undefined, unidade)} data-unidade={unidade.cidade}>
                 {unidade.telefone}
               </a>

@@ -15,6 +15,5 @@ const cabecalho: Plugin = {
 }
 
 export default defineConfig({
-  base: './',
   plugins: [react(), cabecalho],
 })

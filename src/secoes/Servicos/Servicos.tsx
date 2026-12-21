@@ -3,6 +3,7 @@ import { Botao } from '../../componentes/Botao'
 import { ListaChecada } from '../../componentes/ListaChecada'
 import { Titulo } from '../../componentes/Titulo'
 import { linkWhatsApp } from '../../dados/empresa'
+import { guias } from '../../dados/guias'
 import { servicos } from '../../dados/servicos'
 import estilos from './Servicos.module.css'
 
@@ -23,7 +24,7 @@ export function Servicos() {
           ))}
         </div>
       </div>
-      {servicos.map(({ aba, titulo, texto, separe, mensagem, Desenho }, i) => (
+      {servicos.map(({ aba, titulo, texto, separe, mensagem, paginas, Desenho }, i) => (
         <div key={aba} id={`servico-${i}`} className={estilos.painel} hidden={i !== aberto}>
           <div className={estilos.desenho}>
             <Desenho />
@@ -36,6 +37,18 @@ export function Servicos() {
             <Botao href={linkWhatsApp(mensagem)} className={estilos.botao}>
               Perguntar no WhatsApp
             </Botao>
+            {paginas && (
+              <p className={estilos.paginas}>
+                Veja o passo a passo:{' '}
+                {guias
+                  .filter(({ slug }) => paginas.includes(slug))
+                  .map(({ slug, link }) => (
+                    <a key={slug} href={`/${slug}/`}>
+                      {link}
+                    </a>
+                  ))}
+              </p>
+            )}
           </div>
         </div>
       ))}

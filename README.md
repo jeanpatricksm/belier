@@ -43,6 +43,7 @@ Seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0
 ## Google e IAs
 
 - Título e resumo do resultado de busca ficam em `src/dados/empresa.ts`.
-- A ficha da empresa (schema.org), o `robots.txt` e o `sitemap.xml` saem de `src/buscadores.ts` no `npm run build`.
+- As páginas de assunto (financiamento, construção e documentação) ficam em `src/dados/guias.ts`. Cada uma vira um endereço próprio.
+- A ficha da empresa em JSON-LD (schema.org), o `robots.txt` e o `sitemap.xml` saem de `src/buscadores.ts` no `npm run build`.
 - `public/google12db5ed4e57f161e.html` prova ao Search Console que o site é da Bélier, e o outro `.txt` em `public/` é a chave do IndexNow (Bing). Não apagar.
-- As dúvidas com `fonte` usam regras da CAIXA. Ao conferir de novo, atualizar `conferidoEm` em `src/dados/duvidas.ts`.
+- Os textos com `fonte` usam regras da CAIXA. Ao conferir de novo, atualizar `conferidoEm` em `src/dados/fontes.ts`.
