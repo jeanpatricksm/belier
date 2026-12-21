@@ -1,5 +1,5 @@
 import { Logo } from '../../componentes/Logo'
-import { empresa, linkWhatsApp, linksMenu, unidades } from '../../dados/empresa'
+import { canaisCaixa, empresa, linkWhatsApp, linksMenu, unidades } from '../../dados/empresa'
 import estilos from './Rodape.module.css'
 
 /** Rodapé padrão com marca compacta, navegação e contato. */
@@ -37,6 +37,16 @@ export function Rodape() {
                 {unidade.telefone}
               </a>
             </address>
+          ))}
+        </div>
+
+        <div className={estilos.coluna}>
+          <h2>Atendimento CAIXA</h2>
+          {canaisCaixa.map(({ nome, telefone }) => (
+            <p key={nome} className={estilos.unidade}>
+              <b>{nome}</b>
+              <a href={`tel:${telefone.replaceAll(' ', '')}`}>{telefone}</a>
+            </p>
           ))}
         </div>
       </div>

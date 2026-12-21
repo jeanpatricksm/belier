@@ -39,6 +39,12 @@ export const unidades: [Unidade, ...Unidade[]] = [
   { cidade: 'Curitiba', estado: 'Paraná', uf: 'PR', telefone: '(41) 9719-1103', whatsapp: '554197191103' },
 ]
 
+/** Canais da CAIXA que o site de um correspondente precisa mostrar (Resolução CMN 4.935/2021, art. 14, III). */
+export const canaisCaixa = [
+  { nome: 'SAC', telefone: '0800 726 0101' },
+  { nome: 'Ouvidoria', telefone: '0800 725 7474' },
+]
+
 /** Link do WhatsApp, com a mensagem já escrita. Sem unidade, a pessoa escolhe na hora (componentes/EscolhaUnidade.tsx). */
 export function linkWhatsApp(mensagem?: string, unidade: Unidade = unidades[0]) {
   const texto = mensagem ? `?text=${encodeURIComponent(`Olá! Vim pelo site. ${mensagem}`)}` : ''
