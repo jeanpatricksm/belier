@@ -8,7 +8,8 @@ const cabecalho: Plugin = {
   transformIndexHtml: (html) =>
     html
       .replaceAll('%NOME%', empresa.nome)
-      .replaceAll('%RAMO%', empresa.ramo)
+      .replaceAll('%TITULO%', empresa.titulo)
+      .replaceAll('%RESUMO%', empresa.resumo)
       .replaceAll('%DESCRICAO%', empresa.descricao)
       .replaceAll('%SITE%', empresa.site),
 }

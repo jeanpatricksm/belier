@@ -3,9 +3,12 @@ export const empresa = {
   nome: 'Bélier',
   /** Frase do logo. O desenho dela fica em componentes/frase.ts. */
   assinatura: 'Correspondente Bancário',
-  ramo: 'Correspondente CAIXA e assistente documental',
   descricao:
     'Correspondente CAIXA e assistente documental em Curitiba e Balneário Piçarras. Você escolhe a casa, a papelada é com a gente.',
+  /** Título e resumo que aparecem no resultado do Google. */
+  titulo: 'Correspondente CAIXA em Balneário Piçarras e Curitiba | Bélier',
+  resumo:
+    'Financiamento habitacional, consórcio, seguros e documentação do imóvel em Balneário Piçarras (SC) e Curitiba (PR). Fale com a Bélier no WhatsApp.',
   site: 'https://belier.com.br/',
 }
 
@@ -25,6 +28,7 @@ export type Unidade = {
   whatsapp: string
   /** Endereço que aparece no rodapé, para quem atende presencialmente. */
   endereco?: string
+  cep?: string
 }
 
 export const unidades: [Unidade, ...Unidade[]] = [
@@ -35,6 +39,7 @@ export const unidades: [Unidade, ...Unidade[]] = [
     telefone: '(47) 99220-5244',
     whatsapp: '5547992205244',
     endereco: 'Rua São Francisco, 11 - Centro',
+    cep: '88380-000',
   },
   { cidade: 'Curitiba', estado: 'Paraná', uf: 'PR', telefone: '(41) 9719-1103', whatsapp: '554197191103' },
 ]

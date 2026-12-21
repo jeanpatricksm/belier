@@ -1,5 +1,5 @@
 import { Titulo } from '../../componentes/Titulo'
-import { duvidas } from '../../dados/duvidas'
+import { conferidoEm, duvidas } from '../../dados/duvidas'
 import { cores } from '../../estilos/cores'
 import estilos from './Duvidas.module.css'
 
@@ -10,7 +10,7 @@ export function Duvidas() {
         <Titulo destaque="de começar">Antes</Titulo>
       </div>
       <div className={estilos.lista}>
-        {duvidas.map(({ pergunta, resposta }, i) => (
+        {duvidas.map(({ pergunta, resposta, fonte }, i) => (
           <details key={pergunta} open={i === 0}>
             <summary>
               <span>{pergunta}</span>
@@ -20,6 +20,13 @@ export function Duvidas() {
               </svg>
             </summary>
             <p>{resposta}</p>
+            {fonte && (
+              <p className={estilos.fonte}>
+                <a href={fonte} target="_blank" rel="noopener noreferrer">
+                  Fonte: site da CAIXA, {conferidoEm}
+                </a>
+              </p>
+            )}
           </details>
         ))}
       </div>

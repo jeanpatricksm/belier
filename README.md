@@ -40,6 +40,8 @@ Seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0
 - O cifrão da marca fica em `src/componentes/cifrao.ts`: com riscos para tamanhos grandes e liso para os pequenos. O logo fica em `src/componentes/Logo.tsx`: em pé, com a frase embaixo (`LogoCompleto`), ou sem a frase e com o nome maior, para o menu (`Logo`).
 - As cores ficam em `src/estilos/global.css`.
 
-## Quando o site for lançado
+## Google e IAs
 
-Apagar a linha `noindex` do `index.html`, que hoje impede a página de aparecer no Google.
+- Título e resumo do resultado de busca ficam em `src/dados/empresa.ts`.
+- A ficha da empresa (schema.org), o `robots.txt` e o `sitemap.xml` saem de `src/buscadores.ts` no `npm run build`.
+- As dúvidas com `fonte` usam regras da CAIXA. Ao conferir de novo, atualizar `conferidoEm` em `src/dados/duvidas.ts`.

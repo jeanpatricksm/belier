@@ -46,3 +46,13 @@
   padding: 0 0 26px;
   color: var(--texto);
 }
+
+.lista .fonte {
+  margin-top: -14px;
+  font-size: 14px;
+}
+
+.fonte a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
