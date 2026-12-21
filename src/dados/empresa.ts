@@ -6,7 +6,7 @@ export const empresa = {
   ramo: 'Correspondente CAIXA e assistente documental',
   descricao:
     'Correspondente CAIXA e assistente documental em Curitiba e Balneário Piçarras. Você escolhe a casa, a papelada é com a gente.',
-  site: 'https://jeanpatricksm.github.io/belier/',
+  site: 'https://belier.com.br/',
 }
 
 export const linksMenu = [

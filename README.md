@@ -2,7 +2,7 @@
 
 Página de apresentação da Bélier, correspondente CAIXA e assistente documental em Curitiba e Balneário Piçarras.
 
-Página no ar: https://jeanpatricksm.github.io/belier/
+Página no ar: https://belier.com.br/
 
 Feita com React, TypeScript e Vite.
 
