@@ -15,7 +15,6 @@ export function Quem() {
       <div className={estilos.texto}>
         <Titulo destaque="a Bélier">Quem é</Titulo>
         <p className={estilos.apresentacao}>{quem.apresentacao}</p>
-        <p>{quem.nome}</p>
         <p>{quem.equipe}</p>
         <a href={`/${quem.slug}/`}>Conheça a Bélier</a>
       </div>

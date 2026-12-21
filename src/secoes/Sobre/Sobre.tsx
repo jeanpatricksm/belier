@@ -11,7 +11,7 @@ const lista = [
   documental,
 ]
 
-/** O conteúdo da página "Quem é a Bélier": o nome e os serviços. */
+/** O conteúdo da página "Quem é a Bélier": a equipe e os serviços. */
 export function Sobre() {
   return (
     <>
@@ -24,7 +24,7 @@ export function Sobre() {
         fatos={quem.fatos}
       />
 
-      <section className={estilos.nome}>
+      <section className={estilos.equipe}>
         <img
           src="/img/capa.jpg"
           width="1200"
@@ -33,8 +33,8 @@ export function Sobre() {
           alt="Logo da Bélier, correspondente CAIXA em Balneário Piçarras e Curitiba"
         />
         <div>
-          <Titulo destaque="o nome">De onde vem</Titulo>
-          <p>{quem.nome}</p>
+          <Titulo destaque="atende você">Quem</Titulo>
+          <p>{quem.equipe}</p>
           <p>{quem.semAcento}</p>
         </div>
       </section>

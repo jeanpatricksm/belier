@@ -1,4 +1,4 @@
-.nome {
+.equipe {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -6,7 +6,7 @@
   padding: clamp(72px, 8vw, 120px) var(--margem) 0;
 }
 
-.nome img {
+.equipe img {
   flex: 1.2 1 380px;
   width: 100%;
   min-width: 0;
@@ -14,7 +14,7 @@
   border-radius: 32px;
 }
 
-.nome div {
+.equipe div {
   display: flex;
   flex: 1 1 320px;
   flex-direction: column;
@@ -22,7 +22,7 @@
   min-width: 0;
 }
 
-.nome p,
+.equipe p,
 .servicos p {
   max-width: 34em;
   margin: 0;

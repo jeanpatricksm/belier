@@ -9,11 +9,10 @@ export const quem = {
   link: 'Quem é a Bélier',
   titulo: 'Quem é a Bélier: serviços, telefone e endereço',
   resumo:
-    'A Bélier é correspondente CAIXA em Balneário Piçarras (SC) e Curitiba (PR). Veja o que fazemos, de onde vem o nome, endereço, horário e WhatsApp.',
+    'A Bélier é correspondente CAIXA em Balneário Piçarras (SC) e Curitiba (PR). Veja o que fazemos, quem atende você, endereço, horário e WhatsApp.',
   apresentacao: 'A Bélier é correspondente CAIXA, com 9 anos de experiência em financiamento de imóvel.',
-  nome: 'O nome vem de família: bélier é carneiro, em francês. É por isso que o cifrão do nosso logo tem chifres.',
   equipe: 'Temos uma equipe em cada região, em Balneário Piçarras e em Curitiba, preparada e disposta a ajudar você.',
-  semAcento: 'Dá para escrever com ou sem acento: Bélier ou Belier.',
+  semAcento: 'Dá para escrever o nome com ou sem acento: Bélier ou Belier.',
   fatos: [
     { nome: '9 anos', texto: 'de experiência em financiamento de imóvel.' },
     { nome: 'Duas equipes', texto: 'uma em Balneário Piçarras e outra em Curitiba.' },
