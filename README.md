@@ -44,4 +44,5 @@ Seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0
 
 - Título e resumo do resultado de busca ficam em `src/dados/empresa.ts`.
 - A ficha da empresa (schema.org), o `robots.txt` e o `sitemap.xml` saem de `src/buscadores.ts` no `npm run build`.
+- `public/google12db5ed4e57f161e.html` prova ao Search Console que o site é da Bélier, e o outro `.txt` em `public/` é a chave do IndexNow (Bing). Não apagar.
 - As dúvidas com `fonte` usam regras da CAIXA. Ao conferir de novo, atualizar `conferidoEm` em `src/dados/duvidas.ts`.
