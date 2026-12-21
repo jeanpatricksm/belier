@@ -29,7 +29,7 @@ Todo push na `main` publica a página sozinho, pelo GitHub Actions.
 | `src/componentes/` | Peças repetidas: botão, título, logo, ícones |
 | `src/desenhos/` | Ilustrações dos serviços e do carrossel |
 | `src/estilos/` | Cores e estilo geral |
-| `public/img/` | Ícone da aba e imagem que aparece ao compartilhar o link |
+| `public/` | Ícone da aba (`favicon.ico` e `favicon.png`) e, em `img/`, o cifrão em 3D e a imagem que aparece ao compartilhar o link |
 
 ## Commits
 
@@ -37,7 +37,10 @@ Seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0
 
 ## Logo e cores
 
-- O cifrão da marca fica em `src/componentes/cifrao.ts`: com riscos para tamanhos grandes e liso para os pequenos. O logo do menu e do rodapé, sem a frase, fica em `src/componentes/Logo.tsx`.
+- O logo usa o cifrão em 3D: `public/img/cifrao.webp`, com os riscos do chifre, para tamanhos grandes, e `cifrao-liso.webp` para os pequenos. O logo do menu e do rodapé, sem a frase, fica em `src/componentes/Logo.tsx`.
+- O desenho plano do cifrão, em `src/componentes/cifrao.ts`, só aparece nas moedas da animação.
+- As imagens em 3D saem do projeto `belier-video` (`python ferramentas/logo3d.py`), que fica fora deste repositório.
+- O ícone da aba precisa ser ICO ou PNG: o Google não lista SVG entre os formatos aceitos na busca.
 - As cores ficam em `src/estilos/global.css`.
 
 ## Google e IAs

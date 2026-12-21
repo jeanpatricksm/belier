@@ -1,5 +1,7 @@
 import { cores } from '../estilos/cores'
-import { ALTURA_CIFRAO, cifraoLiso } from './cifrao'
+
+/** Largura do cifrão em 3D para cada 1 de altura. */
+const PROPORCAO = 706 / 1764
 
 const letras = [
   { x: 0, traco: 'M0 0V100H14Q30 100 30 84V65Q30 49 14 49H0M13 49Q28 49 28 34V15Q28 0 14 0H0' },
@@ -23,11 +25,17 @@ function Nome() {
   )
 }
 
+/** O cifrão em 3D, com o centro em x, y. Liso, sem os riscos do chifre, que somem em tamanho pequeno. */
+function Cifrao({ x = 0, y = 0, altura }: { x?: number; y?: number; altura: number }) {
+  const largura = altura * PROPORCAO
+  return <image href="/img/cifrao-liso.webp" x={x - largura / 2} y={y - altura / 2} width={largura} height={altura} />
+}
+
 /** Cifrão em cima do nome, sem a frase. O cifrão é menor que no logo impresso, para o nome ser lido no menu. */
 export function Logo({ className }: { className?: string }) {
   return (
     <svg viewBox="-11 -228 289 333" overflow="visible" aria-hidden="true" className={className}>
-      <path d={cifraoLiso} transform={`translate(133.5 -126) scale(${204 / ALTURA_CIFRAO})`} fill={cores.ouro} />
+      <Cifrao x={133.5} y={-126} altura={204} />
       <Nome />
     </svg>
   )
@@ -37,7 +45,7 @@ export function Logo({ className }: { className?: string }) {
 export function SimboloLogo({ tamanho }: { tamanho: number }) {
   return (
     <svg viewBox="-32 -32 64 64" width={tamanho} height={tamanho} aria-hidden="true">
-      <path d={cifraoLiso} transform={`scale(${42 / ALTURA_CIFRAO})`} fill={cores.ouroClaro} />
+      <Cifrao altura={46} />
     </svg>
   )
 }

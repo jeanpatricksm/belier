@@ -18,9 +18,10 @@
   background: var(--marca);
 }
 
-.simbolo svg {
+.simbolo img {
   width: auto;
   height: clamp(200px, 24vw, 330px);
+  filter: drop-shadow(14px 18px 14px rgb(0 0 0 / 0.38));
 }
 
 .texto {
