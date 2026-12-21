@@ -64,12 +64,11 @@ export function fichaDaEmpresa() {
           telephone: telefone(unidade),
           parentOrganization: { '@id': idEmpresa },
           areaServed: [cidade(unidade), ...regiao.map((nome) => cidade({ ...unidade, cidade: nome }))],
-          openingHoursSpecification: {
+          openingHoursSpecification: horario.turnos.map((turno) => ({
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: horario.abre,
-            closes: horario.fecha,
-          },
+            ...turno,
+          })),
           address: {
             '@type': 'PostalAddress',
             streetAddress: unidade.endereco,

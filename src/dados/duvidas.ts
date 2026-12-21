@@ -35,8 +35,8 @@ export const duvidas: Duvida[] = [
       `Em Balneário Piçarras (SC), na ${picarras.endereco}, e pelo WhatsApp ${numero(picarras)}. De lá, atendemos também ${lista.format(regiao)}. Em Curitiba (PR), pelo WhatsApp ${numero(curitiba)}.`,
   },
   {
-    pergunta: 'O atendimento tem custo?',
-    resposta: 'Não, o atendimento é gratuito. Tarifas do banco e custos de cartório, quando existem, são pagos direto a eles.',
+    pergunta: 'A simulação é gratuita?',
+    resposta: 'Sim, gratuita e sem compromisso. Você conta o que quer fazer e mostramos as opções para o seu caso.',
   },
   {
     pergunta: 'Preciso ter todos os documentos para conversar?',

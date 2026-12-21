@@ -10,7 +10,7 @@ export function Unidades() {
             Hoje, sua única tarefa <em>é mandar um oi.</em>
           </h2>
           <p>
-            Atendimento gratuito em Curitiba e Balneário Piçarras. {horario.texto}. A conversa abre direto no WhatsApp.
+            Simulação gratuita em Curitiba e Balneário Piçarras. {horario.texto}. A conversa abre direto no WhatsApp.
           </p>
         </div>
         <div className={estilos.lista}>
