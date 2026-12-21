@@ -3,8 +3,6 @@ export const empresa = {
   nome: 'Bélier',
   /** Outros jeitos de escrever o nome, para o Google e as IAs reconhecerem a empresa. */
   outrosNomes: ['Bélier Correspondente CAIXA', 'Belier'],
-  /** Frase do logo. O desenho dela fica em componentes/frase.ts. */
-  assinatura: 'Correspondente Bancário',
   descricao:
     'A Bélier é correspondente CAIXA e assistente documental em Curitiba e Balneário Piçarras. Você escolhe a casa, a papelada é com a gente.',
   /** Título e resumo que aparecem no resultado do Google. */
