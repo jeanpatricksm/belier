@@ -1,4 +1,4 @@
-import { empresa, unidades, type Unidade } from './dados/empresa'
+import { empresa, horario, regiao, unidades, type Unidade } from './dados/empresa'
 import { servicos } from './dados/servicos'
 
 const { site } = empresa
@@ -38,6 +38,7 @@ export function fichaDaEmpresa() {
         logo: `${site}img/icone-celular.png`,
         image: `${site}img/capa.jpg`,
         description: empresa.descricao,
+        sameAs: [`https://www.instagram.com/${empresa.instagram}/`],
         areaServed: unidades.map(cidade),
         contactPoint: unidades.map((unidade) => ({
           '@type': 'ContactPoint',
@@ -62,6 +63,13 @@ export function fichaDaEmpresa() {
           image: `${site}img/capa.jpg`,
           telephone: telefone(unidade),
           parentOrganization: { '@id': idEmpresa },
+          areaServed: [cidade(unidade), ...regiao.map((nome) => cidade({ ...unidade, cidade: nome }))],
+          openingHoursSpecification: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: horario.abre,
+            closes: horario.fecha,
+          },
           address: {
             '@type': 'PostalAddress',
             streetAddress: unidade.endereco,

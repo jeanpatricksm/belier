@@ -1,4 +1,4 @@
-import { linkWhatsApp, unidades } from '../../dados/empresa'
+import { horario, linkWhatsApp, unidades } from '../../dados/empresa'
 import estilos from './Unidades.module.css'
 
 export function Unidades() {
@@ -9,7 +9,9 @@ export function Unidades() {
           <h2>
             Hoje, sua única tarefa <em>é mandar um oi.</em>
           </h2>
-          <p>Atendimento em Curitiba e Balneário Piçarras. A conversa abre direto no WhatsApp.</p>
+          <p>
+            Atendimento gratuito em Curitiba e Balneário Piçarras. {horario.texto}. A conversa abre direto no WhatsApp.
+          </p>
         </div>
         <div className={estilos.lista}>
           {unidades.map((unidade) => (

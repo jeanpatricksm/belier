@@ -10,7 +10,14 @@ export const empresa = {
   resumo:
     'Financiamento habitacional, consórcio, seguros e documentação do imóvel em Balneário Piçarras (SC) e Curitiba (PR). Fale com a Bélier no WhatsApp.',
   site: 'https://belier.com.br/',
+  instagram: 'belierassessoria',
 }
+
+/** Horário das unidades. `abre` e `fecha` vão para a ficha que o Google lê. */
+export const horario = { texto: 'Segunda a sexta, das 9h às 18h', abre: '09:00', fecha: '18:00' }
+
+/** Cidades vizinhas atendidas por Balneário Piçarras, as mesmas do Perfil da Empresa no Google. */
+export const regiao = ['Penha', 'Barra Velha', 'Navegantes', 'Itajaí', 'Balneário Camboriú', 'Itapema']
 
 export const linksMenu = [
   { href: '#como', texto: 'Como funciona' },

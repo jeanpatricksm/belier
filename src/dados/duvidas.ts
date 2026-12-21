@@ -1,4 +1,4 @@
-import { unidades, type Unidade } from './empresa'
+import { regiao, unidades, type Unidade } from './empresa'
 
 export type Duvida = {
   pergunta: string
@@ -13,6 +13,8 @@ export const conferidoEm = 'dezembro de 2026'
 const [picarras, curitiba] = unidades
 /** Telefone que não quebra em duas linhas. */
 const numero = ({ telefone }: Unidade) => telefone.replace(' ', '\u00a0')
+
+const lista = new Intl.ListFormat('pt-BR')
 
 const caixa = 'https://www.caixa.gov.br/voce/habitacao'
 
@@ -30,7 +32,11 @@ export const duvidas: Duvida[] = [
   {
     pergunta: 'Onde a Bélier atende?',
     resposta:
-      `Em Balneário Piçarras (SC), na ${picarras.endereco}, e pelo WhatsApp ${numero(picarras)}. Em Curitiba (PR), pelo WhatsApp ${numero(curitiba)}.`,
+      `Em Balneário Piçarras (SC), na ${picarras.endereco}, e pelo WhatsApp ${numero(picarras)}. De lá, atendemos também ${lista.format(regiao)}. Em Curitiba (PR), pelo WhatsApp ${numero(curitiba)}.`,
+  },
+  {
+    pergunta: 'O atendimento tem custo?',
+    resposta: 'Não, o atendimento é gratuito. Tarifas do banco e custos de cartório, quando existem, são pagos direto a eles.',
   },
   {
     pergunta: 'Preciso ter todos os documentos para conversar?',

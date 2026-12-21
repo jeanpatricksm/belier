@@ -1,5 +1,5 @@
 import { Logo } from '../../componentes/Logo'
-import { canaisCaixa, empresa, linkWhatsApp, linksMenu, unidades } from '../../dados/empresa'
+import { canaisCaixa, empresa, horario, linkWhatsApp, linksMenu, unidades } from '../../dados/empresa'
 import estilos from './Rodape.module.css'
 
 /** Rodapé padrão com marca compacta, navegação e contato. */
@@ -38,6 +38,12 @@ export function Rodape() {
               </a>
             </address>
           ))}
+          <p className={estilos.unidade}>
+            <span>{horario.texto}</span>
+            <a href={`https://www.instagram.com/${empresa.instagram}/`} target="_blank" rel="noopener noreferrer">
+              @{empresa.instagram}
+            </a>
+          </p>
         </div>
 
         <div className={estilos.coluna}>
