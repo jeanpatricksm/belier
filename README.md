@@ -41,6 +41,7 @@ Seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0
 - O logo usa o cifrão em 3D: `public/img/cifrao.webp`, com os riscos do chifre, para tamanhos grandes, e `cifrao-liso.webp` para os pequenos. O logo do menu e do rodapé, sem a frase, fica em `src/componentes/Logo.tsx`.
 - O desenho plano do cifrão, em `src/componentes/cifrao.ts`, só aparece nas moedas da animação.
 - As imagens em 3D saem do projeto `belier-video` (`python ferramentas/logo3d.py`), que fica fora deste repositório.
+- `public/img/assinatura.png` é o logo da assinatura de e-mail. Nenhuma página usa, mas os e-mails já enviados buscam a imagem nesse endereço: não apagar nem mudar o nome.
 - O ícone da aba precisa ser ICO ou PNG: o Google não lista SVG entre os formatos aceitos na busca.
 - As cores ficam em `src/estilos/global.css`.
 
