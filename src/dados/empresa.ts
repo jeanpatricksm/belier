@@ -6,13 +6,16 @@ export const empresa = {
   descricao:
     'Correspondente CAIXA em Balneário Piçarras e Curitiba, para todo o Brasil. Da simulação ao registro, a papelada é com a gente.',
   /** Título e resumo que aparecem no resultado do Google. */
-  titulo: 'Bélier Correspondente CAIXA | Balneário Piçarras e Curitiba',
+  titulo: 'Bélier Correspondente CAIXA | Balneário Piçarras, Curitiba e Brasil',
   resumo:
     'Financiamento de imóvel, consignado, documentação e registro em Balneário Piçarras, Curitiba e todo o Brasil. Simulação gratuita com a Bélier, pelo WhatsApp.',
   site: 'https://belier.com.br/',
   instagram: 'belierassessoria',
   email: 'contato@belier.com.br',
 }
+
+/** Título das páginas de serviço, na aba e no Google: o final é igual em todas. */
+export const tituloDe = (servico: string) => `${servico} | ${empresa.nome}: Piçarras, Curitiba e Brasil`
 
 /** Horário das duas cidades, que precisa ser igual ao do Perfil da Empresa no Google. Os `turnos` vão para a ficha que o Google lê. */
 export const horario = {

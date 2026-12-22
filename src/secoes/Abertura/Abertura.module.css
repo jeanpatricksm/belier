@@ -40,6 +40,12 @@
   font-size: clamp(18px, 1.4vw, 20px);
 }
 
+.texto small {
+  margin-top: -8px;
+  color: var(--texto);
+  font-size: 15.5px;
+}
+
 .desenho {
   flex: 1;
   box-sizing: border-box;

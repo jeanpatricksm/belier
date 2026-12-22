@@ -6,7 +6,7 @@ import { Leilao } from '../desenhos/Leilao'
 import { Obra } from '../desenhos/Obra'
 import { Plano } from '../desenhos/Plano'
 import type { Duvida } from './duvidas'
-import { regiao, unidades } from './empresa'
+import { regiao, tituloDe, unidades } from './empresa'
 import { caixa } from './fontes'
 
 /** Página própria sobre um assunto que as pessoas pesquisam no Google. */
@@ -44,12 +44,12 @@ export const guias: Guia[] = [
   {
     slug: 'financiamento-imovel-balneario-picarras',
     link: 'Financiar um imóvel',
-    titulo: 'Financiamento de imóvel em Balneário Piçarras | Bélier',
+    titulo: tituloDe('Financiamento de imóvel'),
     resumo:
       'Compre casa ou apartamento pela CAIXA em Balneário Piçarras e em todo o Brasil. Simulação gratuita, documentos, FGTS e cada passo até a chave.',
     chamada: 'Financiamento de imóvel',
     destaque: 'em Balneário Piçarras.',
-    abertura: `A Bélier é correspondente CAIXA na ${picarras.endereco}, e atende o Brasil todo pelo WhatsApp. Fazemos a simulação com você, conferimos os documentos e enviamos o processo. A decisão é sempre da CAIXA.`,
+    abertura: `A Bélier é correspondente CAIXA na ${picarras.endereco}. Fazemos a simulação com você, conferimos os documentos e enviamos o processo. A decisão é sempre da CAIXA.`,
     Desenho: Casa,
     botao: 'Fazer uma simulação',
     mensagem: 'Quero comprar um imóvel e gostaria de fazer uma simulação.',
@@ -89,13 +89,13 @@ export const guias: Guia[] = [
   {
     slug: 'financiamento-construcao-balneario-picarras',
     link: 'Construir no terreno',
-    titulo: 'Financiamento para construir casa em Piçarras | Bélier',
+    titulo: tituloDe('Financiamento para construir casa'),
     resumo:
       'Construa no seu terreno com financiamento da CAIXA em Balneário Piçarras e em todo o Brasil: até 80% da obra, até 35 anos. Veja os passos e os documentos.',
     chamada: 'Financiamento para construir',
     destaque: 'em Balneário Piçarras.',
     abertura:
-      'Já tem o terreno, ou quer comprar o terreno e construir? A Bélier faz a simulação com você e organiza os documentos da obra para enviar à CAIXA, em qualquer lugar do Brasil.',
+      'Já tem o terreno, ou quer comprar o terreno e construir? A Bélier faz a simulação com você e organiza os documentos da obra para enviar à CAIXA.',
     Desenho: Obra,
     botao: 'Falar sobre a minha obra',
     mensagem: 'Quero construir e gostaria de saber como funciona o financiamento.',
@@ -135,12 +135,12 @@ export const guias: Guia[] = [
   {
     slug: 'documentacao-e-registro',
     link: 'Documentação e registro',
-    titulo: 'Documentação e registro em todo o Brasil | Bélier',
+    titulo: tituloDe('Documentação e registro'),
     resumo:
       'Certidões, registro de imóvel, averbação e outros documentos, no Brasil todo. A Bélier, de Balneário Piçarras e Curitiba, cuida da papelada por você.',
     chamada: 'Documentação e registro,',
     destaque: 'do começo ao fim.',
-    abertura: 'Precisa de uma certidão, de um registro ou de outro documento? Cuidamos da parte de cartório e prefeitura por você, no Brasil todo.',
+    abertura: 'Precisa de uma certidão, de um registro ou de outro documento? Cuidamos da parte de cartório e prefeitura por você.',
     Desenho: Cartorio,
     botao: 'Falar sobre documentos',
     mensagem: 'Preciso de ajuda com documentação.',
@@ -175,9 +175,9 @@ export const guias: Guia[] = [
   {
     slug: 'emprestimo-consignado',
     link: 'Consignado',
-    titulo: 'Empréstimo consignado em Piçarras e Curitiba | Bélier',
+    titulo: tituloDe('Empréstimo consignado'),
     resumo:
-      'Empréstimo consignado da CAIXA para funcionário público e CLT, com a parcela descontada direto do salário. Fale com a Bélier, em Balneário Piçarras e Curitiba.',
+      'Empréstimo consignado da CAIXA para funcionário público e CLT, com a parcela descontada direto do salário. Bélier, em Piçarras, Curitiba e todo o Brasil.',
     chamada: 'Empréstimo consignado',
     destaque: 'para funcionário público e CLT.',
     abertura: 'A parcela é descontada direto do salário. Conte onde você trabalha, e vemos as condições para o seu caso.',
@@ -201,9 +201,9 @@ export const guias: Guia[] = [
   {
     slug: 'imovel-de-leilao-caixa',
     link: 'Imóvel de leilão',
-    titulo: 'Imóvel de leilão da CAIXA: crédito antes do lance | Bélier',
+    titulo: tituloDe('Imóvel de leilão da CAIXA'),
     resumo:
-      'Quer financiar um imóvel de leilão da CAIXA? O crédito precisa estar aprovado antes da proposta. A Bélier cuida disso com você, em Piçarras e Curitiba.',
+      'Quer financiar um imóvel de leilão da CAIXA? O crédito precisa estar aprovado antes da proposta. A Bélier ajuda você, em Piçarras, Curitiba e todo o Brasil.',
     chamada: 'Imóvel de leilão:',
     destaque: 'aprove o crédito antes do lance.',
     abertura:
@@ -229,9 +229,9 @@ export const guias: Guia[] = [
   {
     slug: 'emprestimo-com-garantia-de-imovel',
     link: 'Empréstimo com garantia',
-    titulo: 'Empréstimo com garantia de imóvel CAIXA | Bélier',
+    titulo: tituloDe('Empréstimo com garantia de imóvel'),
     resumo:
-      'Empréstimo da CAIXA com o seu imóvel como garantia: a partir de R$ 50 mil, até 60% da avaliação, em até 20 anos. Fale com a Bélier, em Piçarras e Curitiba.',
+      'Empréstimo da CAIXA com o seu imóvel como garantia: a partir de R$ 50 mil, até 60% da avaliação, em até 20 anos. Bélier, em Piçarras, Curitiba e todo o Brasil.',
     chamada: 'Empréstimo com garantia',
     destaque: 'do seu imóvel.',
     abertura: 'Você usa o dinheiro como quiser: na empresa, na reforma ou para quitar dívidas com juros maiores. O imóvel entra como garantia.',
@@ -262,7 +262,7 @@ export const guias: Guia[] = [
   {
     slug: 'fgts-na-compra-do-imovel',
     link: 'FGTS na compra do imóvel',
-    titulo: 'FGTS na compra do imóvel: regras para usar | Bélier',
+    titulo: tituloDe('FGTS na compra do imóvel'),
     resumo:
       'Quem pode usar o FGTS para comprar imóvel, diminuir a dívida ou pagar parte das parcelas: 3 anos de trabalho, outro imóvel, cidade e saque-aniversário.',
     chamada: 'Use o seu FGTS',

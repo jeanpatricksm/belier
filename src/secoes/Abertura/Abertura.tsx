@@ -18,6 +18,7 @@ export function Abertura({ chamada, destaque, abertura, Desenho, botao, mensagem
           </h1>
           <p>{abertura}</p>
           <Botao href={linkWhatsApp(mensagem)}>{botao}</Botao>
+          <small>Atendimento pelo WhatsApp, para o Brasil todo.</small>
         </div>
         {Desenho && (
           <div className={estilos.desenho}>
