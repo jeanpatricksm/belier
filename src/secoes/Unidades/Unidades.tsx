@@ -9,9 +9,7 @@ export function Unidades() {
           <h2>
             Hoje, sua única tarefa <em>é mandar um oi.</em>
           </h2>
-          <p>
-            Simulação gratuita em Curitiba e Balneário Piçarras. {horario.texto}. A conversa abre direto no WhatsApp.
-          </p>
+          <p>Simulação gratuita, pelo WhatsApp. {horario.texto}.</p>
         </div>
         <div className={estilos.lista}>
           {unidades.map((unidade) => (

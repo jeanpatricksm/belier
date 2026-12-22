@@ -8,7 +8,7 @@ import { Iphone } from './Iphone'
 import { Trajeto } from './Trajeto'
 
 const DESCRICAO =
-  'Animação do trajeto: você conta o que quer, nós cuidamos dos documentos, a CAIXA analisa, o contrato é assinado e a chave chega na sua mão'
+  'Animação do trajeto: você conta o que quer, nós cuidamos dos documentos, a CAIXA analisa, levamos o contrato ao registro e a chave chega na sua mão'
 
 /** iPhone com a conversa e, ao lado, a animação do trajeto. Os dois seguem o mesmo relógio. */
 export function Cena() {
@@ -32,7 +32,7 @@ export function Cena() {
   }, [tocando])
 
   return (
-    <div ref={raiz} className={estilos.cena}>
+    <div ref={raiz} id="como" className={estilos.cena}>
       <div className={estilos.painel} data-filme="painel" role="img" aria-label={DESCRICAO}>
         <div className={estilos.cor} data-filme="corAtual" />
         <div className={estilos.cor} data-filme="corNova" style={{ clipPath: 'circle(0px at 50% 50%)' }} />

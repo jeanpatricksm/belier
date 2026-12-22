@@ -5,18 +5,19 @@ import estilos from './Hero.module.css'
 
 export function Hero() {
   return (
-    <section id="inicio" className={estilos.secao}>
+    <section className={estilos.secao}>
       <div className={estilos.texto}>
         <h1>
           Você escolhe a&nbsp;casa. <em>A papelada é com a gente.</em>
         </h1>
-        <p>A Bélier é correspondente CAIXA e assistente documental em Curitiba e Balneário Piçarras.</p>
+        <p>A Bélier é correspondente CAIXA em Balneário Piçarras e Curitiba. Da simulação ao registro, você resolve tudo pelo WhatsApp.</p>
         <div className={estilos.botoes}>
-          <Botao href={linkWhatsApp('Quero começar.')}>Começar no WhatsApp</Botao>
-          <Botao href="#como" claro>
-            Ver como funciona
+          <Botao href={linkWhatsApp('Quero fazer uma simulação.')}>Fazer uma simulação</Botao>
+          <Botao href="#opcoes" claro>
+            Ver as opções
           </Botao>
         </div>
+        <small>Simulação gratuita e sem compromisso.</small>
       </div>
       <Cena />
     </section>

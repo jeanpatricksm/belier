@@ -1,8 +1,9 @@
 import { Check } from '../../componentes/Check'
-import { ALTURA_CIFRAO, cifrao, cifraoLiso } from '../../componentes/cifrao'
-import { conversa, documentos } from '../../dados/conversa'
+import { ALTURA_CIFRAO, cifraoLiso } from '../../componentes/cifrao'
+import { conversa, respostas } from '../../dados/conversa'
 import { cores } from '../../estilos/cores'
 import { BRILHOS, ESTACOES, PARTICULAS, titulos } from './animacao/roteiro'
+import { Contrato } from './Contrato'
 import { Folhas } from './Folhas'
 import estilos from './Trajeto.module.css'
 
@@ -35,7 +36,7 @@ function Feito() {
   )
 }
 
-/** Confete do contrato assinado: moedinhas, papéis e pontos. */
+/** Confete da chave: moedinhas, papéis e pontos. */
 function Particula({ indice }: { indice: number }) {
   if (indice % 4 === 0)
     return (
@@ -51,22 +52,16 @@ function Particula({ indice }: { indice: number }) {
 
 /**
  * Desenhos da animação, em uma área fixa de 440 x 560.
- * Uma única forma ("forma") se transforma o tempo todo: mensagem, pasta, ponto, moeda e chave.
+ * Uma única forma ("forma") se transforma o tempo todo: mensagem, pasta, ponto, contrato e chave.
  * Quem move tudo é animacao/filme.ts, que encontra cada peça pelo atributo data-filme.
  */
 export function Trajeto() {
   return (
     <div className={estilos.area} data-filme="escala">
       <svg viewBox="0 0 440 560" width="440" height="560" className={estilos.desenhos}>
-        <defs>
-          <clipPath id="recorte-moeda">
-            <circle r="84" />
-          </clipPath>
-        </defs>
-
-        <g fill="none" stroke={cores.ouroClaro}>
+        <g fill="none" stroke="#fff">
           {[0, 1, 2].map((i) => (
-            <circle key={i} data-filme="onda" cx="220" cy="326" r="10" strokeWidth="3" opacity="0" />
+            <circle key={i} data-filme="onda" cx="299" cy="386" r="10" strokeWidth="3" opacity="0" />
           ))}
         </g>
 
@@ -82,16 +77,24 @@ export function Trajeto() {
               </text>
             </g>
           ))}
-          <text x="220" y="462" textAnchor="middle" fill={cores.textoClaro} fontSize="16">
-            A decisão é sempre da CAIXA.
-          </text>
         </g>
 
-        <g data-filme="resposta">
-          <rect x="-92" y="-31" width="184" height="62" rx="26" fill="#fff" />
-          <text y="7.5" textAnchor="middle" fontSize="21" fill={cores.marca}>
-            Vamos juntos.
-          </text>
+        <g fontSize="21" fill={cores.marca}>
+          <g data-filme="resposta">
+            <rect x="-89" y="-31" width="178" height="62" rx="26" fill="#fff" />
+            <text y="7.5" textAnchor="middle">
+              {respostas.vamos}
+            </text>
+          </g>
+          <g data-filme="resposta">
+            <rect x="-145" y="-31" width="290" height="62" rx="26" fill="#fff" />
+            <g transform="translate(-122 -15)">
+              <Check tamanho={30} fundo={cores.ouro} traco="#fff" />
+            </g>
+            <text x="-79" y="7.5">
+              {respostas.simulacao}
+            </text>
+          </g>
         </g>
 
         <ellipse data-filme="sombra" rx="90" ry="10" fill={cores.marca} opacity="0" />
@@ -103,23 +106,13 @@ export function Trajeto() {
               <path d="M40-14H226a8 8 0 0 1 8 8V30a6 6 0 0 1-6 6H212a6 6 0 0 1-6-6V14H190V22a6 6 0 0 1-6 6H170a6 6 0 0 1-6-6V14H40z" fill={cores.ouro} />
               <path d="M40-14H226a8 8 0 0 1 8 7H40z" fill={cores.ouroClaro} />
             </g>
-            <rect data-filme="bordaMoeda" fill={cores.bronze} opacity="0" />
-            <g data-filme="virada">
-              <rect data-filme="forma" fill={cores.marca} />
-              <g data-filme="textoPedido">
-                <text y="8" textAnchor="middle" fontSize="22.5" fill="#fff">
-                  {conversa.pedido}
-                </text>
-              </g>
-              <g data-filme="moeda" opacity="0">
-                <circle r="74" fill="none" stroke={cores.ouroClaro} strokeWidth="5" />
-                <path d={cifrao} transform={`translate(2.5 3) scale(${120 / ALTURA_CIFRAO})`} fill={cores.bronze} />
-                <path d={cifrao} transform={`scale(${120 / ALTURA_CIFRAO})`} fill={cores.creme} />
-                <g clipPath="url(#recorte-moeda)">
-                  <rect data-filme="reflexo" x="-22" y="-130" width="44" height="260" fill="#fff" opacity=".5" />
-                </g>
-              </g>
+            <rect data-filme="forma" fill={cores.marca} />
+            <g data-filme="textoPedido">
+              <text y="8" textAnchor="middle" fontSize="22.5" fill="#fff">
+                {conversa.pedido}
+              </text>
             </g>
+            <Contrato />
             <circle data-filme="furoChave" r="0" fill={cores.marcaSuave} />
           </g>
         </g>
@@ -145,16 +138,6 @@ export function Trajeto() {
           <path key={i} data-filme="brilho" d={ESTRELA} fill={i % 2 ? '#fff' : cores.ouroClaro} opacity="0" />
         ))}
       </svg>
-
-      <div className={estilos.contagem} data-filme="contagem">
-        <Check fundo={cores.ouro} traco="#fff" />
-        {documentos.map((documento) => (
-          <span key={documento} data-filme="documentoAtual">
-            {documento}
-          </span>
-        ))}
-        <b data-filme="contador">{`1/${documentos.length}`}</b>
-      </div>
 
       {titulos.map(({ texto, destaque }) => (
         <div key={texto} className={estilos.titulo} data-filme="titulo">

@@ -1,5 +1,5 @@
 import { cenaConversa } from './cenaConversa'
-import { cenaAnalise, cenaChave, cenaMoeda, cenaPasta, cenaResposta } from './cenas'
+import { cenaAnalise, cenaChave, cenaPasta, cenaRegistro, cenaRespostas } from './cenas'
 import { calcularForma, desenharForma } from './forma'
 import { type Medidas, medir } from './medidas'
 import { type Pecas, reunirPecas } from './pecas'
@@ -64,10 +64,10 @@ export class Filme {
     pintarTitulos(instante, pecas)
     pintarProgresso(instante, pecas)
     desenharForma(instante, pecas, forma)
-    cenaResposta(instante, pecas, forma)
+    cenaRespostas(instante, pecas, forma)
     cenaPasta(instante, pecas, forma, medidas)
     cenaAnalise(instante, pecas, forma)
-    cenaMoeda(instante, pecas, forma)
+    cenaRegistro(instante, pecas, forma)
     cenaChave(instante, pecas)
     cenaConversa(instante, pecas, medidas.conversa)
   }

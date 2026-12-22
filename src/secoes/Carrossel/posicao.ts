@@ -1,4 +1,4 @@
-/** Distância entre a carta e o centro, dando a volta no leque: de -3 a 3 quando são seis cartas. */
+/** Distância entre a carta e o centro, dando a volta no leque: de -4 a 4 quando são oito cartas. */
 export function distanciaDoCentro(indice: number, centro: number, total: number) {
   const metade = total / 2
   return ((((indice - centro + metade) % total) + total) % total) - metade

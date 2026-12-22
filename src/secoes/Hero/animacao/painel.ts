@@ -32,12 +32,12 @@ export function pintarFundo(i: Instante, pecas: Pecas, { x, y }: Forma, { escala
   pecas.corAtual.style.background = fundos[abertura >= 1 ? atual : atual - 1].cor
   pecas.corNova.style.background = fundos[atual].cor
   pecas.corNova.style.clipPath = `circle(${(suave(abertura) * painel.diagonal).toFixed(0)}px at ${(painel.x + x * escala).toFixed(0)}px ${(painel.y + y * escala).toFixed(0)}px)`
-  pecas.aneis.style.opacity = String(i.valor(0.26, [8.7, 9.2, 0.05], [14.3, 14.8, 0.2]))
+  pecas.aneis.style.opacity = String(i.valor(0.26, [11.35, 11.85, 0.05], [15.8, 16.3, 0.2]))
 }
 
-/** Barrinhas Conversa, Papelada, Análise e Conquista. */
+/** Barrinhas Conversa, Papelada, Análise, Registro e Conquista. */
 export function pintarProgresso(i: Instante, { partes, parte, progresso }: Pecas) {
-  partes.style.color = i.entre(8.95, 14.5) ? '#fff' : ''
+  partes.style.color = i.entre(11.6, 16) ? '#fff' : ''
   progresso.forEach((barra, n) => {
     const inicio = LIMITES_DAS_PARTES[n]
     const fim = LIMITES_DAS_PARTES[n + 1]

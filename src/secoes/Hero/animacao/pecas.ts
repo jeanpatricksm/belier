@@ -38,18 +38,14 @@ export function reunirPecas(raiz: HTMLElement) {
     giro: svg('giro'),
     objeto: svg('objeto'),
     forma: svg('forma'),
-    virada: svg('virada'),
     sombra: svg('sombra'),
     textoPedido: svg('textoPedido'),
-    resposta: svg('resposta'),
+    respostas: svgs('resposta'),
 
     abaPasta: svg('abaPasta'),
     frentePasta: svg('frentePasta'),
     selo: svg('selo'),
     folhas: svgs('folha'),
-    contagem: html('contagem'),
-    documentoAtual: htmls('documentoAtual'),
-    contador: html('contador'),
 
     analise: svg('analise'),
     caminho: uma<SVGPathElement>('caminho'),
@@ -57,9 +53,10 @@ export function reunirPecas(raiz: HTMLElement) {
     estacoesFeitas: svgs('estacaoFeita'),
     halo: svg('halo'),
 
-    moeda: svg('moeda'),
-    bordaMoeda: svg('bordaMoeda'),
-    reflexo: svg('reflexo'),
+    contrato: svg('contrato'),
+    linhasDoContrato: svgs('linhaDoContrato'),
+    assinatura: svg('assinatura'),
+    carimbo: svg('carimbo'),
     ondas: svgs('onda'),
     particulas: svgs('particula'),
     brilhos: svgs('brilho'),
@@ -88,6 +85,12 @@ export function opacidade(peca: SVGElement, valor: number) {
 
 export function posicionar(x: number, y: number, rotacao = 0, escala = 1) {
   return `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rotacao.toFixed(2)}) scale(${escala.toFixed(4)})`
+}
+
+/** Desenha um traço aos poucos, de 0 a 1. O caminho precisa ter pathLength={1}. */
+export function riscar(peca: SVGElement, quanto: number) {
+  mostrar(peca, quanto > 0.004)
+  peca.setAttribute('stroke-dasharray', `${quanto.toFixed(3)} 2`)
 }
 
 /** Desenha um retângulo com o centro na origem. */

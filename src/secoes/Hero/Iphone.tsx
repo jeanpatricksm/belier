@@ -2,17 +2,35 @@ import type { ReactNode } from 'react'
 import { classes } from '../../componentes/classes'
 import { Check } from '../../componentes/Check'
 import { SimboloLogo } from '../../componentes/Logo'
-import { conversa, documentos } from '../../dados/conversa'
+import { conversa, documentos, simulacao } from '../../dados/conversa'
 import { empresa } from '../../dados/empresa'
 import { cores } from '../../estilos/cores'
 import estilos from './Iphone.module.css'
-import { Moeda } from './Moeda'
 
 function Mensagem({ children, minha }: { children: ReactNode; minha?: boolean }) {
   return (
     <p data-filme="mensagem" className={classes(estilos.mensagem, minha && estilos.minha)}>
       {children}
     </p>
+  )
+}
+
+/** Mensagem com itens que vão sendo marcados. */
+function Lista({ titulo, itens }: { titulo: string; itens: string[] }) {
+  return (
+    <div data-filme="mensagem" className={classes(estilos.mensagem, estilos.lista)}>
+      <b>{titulo}</b>
+      {itens.map((item) => (
+        <div key={item} className={estilos.item}>
+          <span className={estilos.marcador}>
+            <span data-filme="marcado">
+              <Check tamanho={18} fundo={cores.ouro} traco="#fff" />
+            </span>
+          </span>
+          <span>{item}</span>
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -34,7 +52,7 @@ function BarraDeStatus() {
 /** Celular com a conversa de exemplo. Quem faz as mensagens aparecerem é animacao/cenaConversa.ts. */
 export function Iphone() {
   return (
-    <div className={estilos.aparelho} role="img" aria-label="Conversa de exemplo no celular, do primeiro contato ao contrato assinado">
+    <div className={estilos.aparelho} role="img" aria-label="Conversa de exemplo no celular, do primeiro contato ao registro do imóvel">
       <span className={classes(estilos.botao, estilos.acao)} />
       <span className={classes(estilos.botao, estilos.volumeMais)} />
       <span className={classes(estilos.botao, estilos.volumeMenos)} />
@@ -67,28 +85,22 @@ export function Iphone() {
               <div className={estilos.mensagens} data-filme="mensagens">
                 <Mensagem minha>{conversa.pedido}</Mensagem>
                 <Mensagem>{conversa.resposta}</Mensagem>
-                <div data-filme="mensagem" className={classes(estilos.mensagem, estilos.lista)}>
-                  <b>Documentos</b>
-                  {documentos.map((documento) => (
-                    <div key={documento} className={estilos.documento}>
-                      <span className={estilos.marcador}>
-                        <span data-filme="marcado">
-                          <Check tamanho={18} fundo={cores.ouro} traco="#fff" />
-                        </span>
-                      </span>
-                      <span>{documento}</span>
-                    </div>
-                  ))}
-                </div>
-                <Mensagem>{conversa.conferido}</Mensagem>
+                <Lista titulo={conversa.listaDaSimulacao} itens={simulacao} />
+                <Mensagem>{conversa.papeis}</Mensagem>
+                <Lista titulo={conversa.listaDosDocumentos} itens={documentos} />
+                <Mensagem minha>{conversa.enviado}</Mensagem>
                 <Mensagem>{conversa.analise}</Mensagem>
+                <Mensagem>{conversa.conforme}</Mensagem>
+                <Mensagem>{conversa.contrato}</Mensagem>
                 <div data-filme="mensagem" className={classes(estilos.mensagem, estilos.assinado)}>
-                  <Moeda />
+                  <Check tamanho={36} fundo={cores.ouro} traco="#fff" />
                   <span>
                     <b>{conversa.assinado.titulo}</b>
                     <small>{conversa.assinado.texto}</small>
                   </span>
                 </div>
+                <Mensagem>{conversa.cartorio}</Mensagem>
+                <Mensagem>{conversa.registrado}</Mensagem>
                 <Mensagem minha>{conversa.final}</Mensagem>
                 <span className={estilos.digitando} data-filme="digitando">
                   <i />

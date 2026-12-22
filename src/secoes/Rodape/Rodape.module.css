@@ -9,7 +9,7 @@
 
 .grade {
   display: grid;
-  grid-template-columns: 1.5fr 0.8fr 1fr 0.9fr;
+  grid-template-columns: 1.4fr 0.9fr 1fr 0.8fr;
   gap: 36px 40px;
   align-items: start;
 }
@@ -50,6 +50,10 @@
   font: 600 12.5px/1.2 var(--sem-serifa);
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.coluna ul + h2 {
+  margin-top: 18px;
 }
 
 .coluna ul {

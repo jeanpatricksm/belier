@@ -1,5 +1,5 @@
-import { numero, type Duvida } from './duvidas'
-import { empresa, horario, unidades } from './empresa'
+import type { Duvida } from './duvidas'
+import { empresa, horario, numero, unidades } from './empresa'
 
 const [picarras, curitiba] = unidades
 

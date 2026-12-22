@@ -1,6 +1,6 @@
 import { distanciaDoCentro, estiloDaCarta } from './posicao'
 
-const INTERVALO = 4200
+const INTERVALO = 6000
 const RIGIDEZ = 62
 const ATRITO = 13.5
 

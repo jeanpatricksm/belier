@@ -1,4 +1,3 @@
-import { regiao, unidades, type Unidade } from './empresa'
 import { caixa } from './fontes'
 
 export type Duvida = {
@@ -6,14 +5,11 @@ export type Duvida = {
   resposta: string
   /** Página da CAIXA de onde veio a regra (dados/fontes.ts). */
   fonte?: string
+  /** Página do site que explica melhor. */
+  pagina?: { slug: string; texto: string }
 }
 
-const [picarras, curitiba] = unidades
-/** Telefone que não quebra em duas linhas. */
-export const numero = ({ telefone }: Unidade) => telefone.replace(' ', '\u00a0')
-
-const lista = new Intl.ListFormat('pt-BR')
-
+/** Dúvidas da página inicial. As de cada página de assunto ficam em dados/guias.ts. */
 export const duvidas: Duvida[] = [
   {
     pergunta: 'O que faz um correspondente CAIXA?',
@@ -22,21 +18,11 @@ export const duvidas: Duvida[] = [
   },
   {
     pergunta: 'Vocês são a CAIXA?',
-    resposta:
-      'Não. Somos uma empresa contratada por ela para atender você e encaminhar o processo. A decisão é sempre da CAIXA.',
-  },
-  {
-    pergunta: 'Onde a Bélier atende?',
-    resposta:
-      `Em Balneário Piçarras (SC), na ${picarras.endereco}, e pelo WhatsApp ${numero(picarras)}. De lá, atendemos também ${lista.format(regiao)}. Em Curitiba (PR), pelo WhatsApp ${numero(curitiba)}.`,
-  },
-  {
-    pergunta: 'A simulação é gratuita?',
-    resposta: 'Sim, gratuita e sem compromisso. Você conta o que quer fazer e mostramos as opções para o seu caso.',
+    resposta: 'Não. Somos uma empresa contratada por ela para atender você e encaminhar o processo. A decisão é sempre da CAIXA.',
   },
   {
     pergunta: 'Preciso ter todos os documentos para conversar?',
-    resposta: 'Não. Na primeira conversa entendemos o seu caso e passamos a lista do que será necessário.',
+    resposta: 'Não. Começamos pela simulação. Depois, passamos a lista do que será necessário.',
   },
   {
     pergunta: 'Quanto da minha renda pode ir para a parcela?',
@@ -47,14 +33,8 @@ export const duvidas: Duvida[] = [
   {
     pergunta: 'Posso usar o FGTS para comprar o imóvel?',
     resposta:
-      'Sim, como parte do pagamento, quando você e o imóvel se enquadram nas regras do FGTS. Conferimos isso com você antes de enviar o processo.',
-    fonte: caixa.compra,
-  },
-  {
-    pergunta: 'Dá para financiar a construção no meu terreno?',
-    resposta:
-      'Sim. A CAIXA financia até 80% da construção da casa própria, com prazo de até 35 anos. O dinheiro é liberado conforme a obra avança.',
-    fonte: caixa.construcao,
+      'Sim, na compra, para diminuir a dívida ou para pagar parte das parcelas. Em geral, você precisa somar 3 anos de trabalho com FGTS e não ter outro financiamento pelo SFH (Sistema Financeiro de Habitação) nem imóvel residencial na região onde mora ou trabalha.',
+    pagina: { slug: 'fgts-na-compra-do-imovel', texto: 'Ver as regras do FGTS' },
   },
   {
     pergunta: 'A aprovação é garantida?',
@@ -62,7 +42,7 @@ export const duvidas: Duvida[] = [
       'Não, e desconfie de quem prometer isso. A CAIXA analisa o crédito e o imóvel. O nosso papel é enviar um processo completo e correto.',
   },
   {
-    pergunta: 'O que faz um assistente documental?',
-    resposta: 'Cuida da parte de cartório e prefeitura: certidões, matrícula, escritura e registro do imóvel.',
+    pergunta: 'Vocês cuidam do registro e das certidões?',
+    resposta: 'Sim. Cuidamos da parte de cartório e prefeitura: certidões, matrícula e registro do imóvel.',
   },
 ]

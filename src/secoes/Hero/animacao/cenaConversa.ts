@@ -1,7 +1,7 @@
 import { conversa } from '../../../dados/conversa'
 import type { Medidas } from './medidas'
 import type { Pecas } from './pecas'
-import { DOCUMENTOS, MENSAGENS } from './roteiro'
+import { MARCADOS, MENSAGENS } from './roteiro'
 import { type Instante, freando, saltando } from './tempo'
 
 const ESPACO = 8
@@ -9,7 +9,7 @@ const TOPO = 12
 const ALTURA_DIGITANDO = 40
 const TEMPO_DIGITANDO = 0.95
 
-/** Conversa no iPhone: digitação, mensagens que chegam, documentos marcados e rolagem. */
+/** Conversa no iPhone: digitação, mensagens que chegam, listas marcadas e rolagem. */
 export function cenaConversa(i: Instante, pecas: Pecas, medidas: Medidas['conversa']) {
   let base = TOPO
 
@@ -35,10 +35,10 @@ export function cenaConversa(i: Instante, pecas: Pecas, medidas: Medidas['conver
 
   // rola para a última mensagem ficar visível
   pecas.mensagens.style.transform = `translateY(${Math.min(0, medidas.alturaVisivel - 8 - base).toFixed(1)}px)`
-  pecas.mensagens.style.opacity = String(1 - i.trecho(17.3, 17.75))
+  pecas.mensagens.style.opacity = String(1 - i.trecho(24, 24.45))
 
   pecas.marcados.forEach((marcado, n) => {
-    const u = i.trecho(DOCUMENTOS[n].sai + 0.1, DOCUMENTOS[n].sai + 0.45)
+    const u = i.trecho(MARCADOS[n], MARCADOS[n] + 0.35)
     marcado.style.opacity = String(Math.min(1, u * 3))
     marcado.style.transform = `scale(${saltando(u).toFixed(3)})`
   })

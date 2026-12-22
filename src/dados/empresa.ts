@@ -4,23 +4,20 @@ export const empresa = {
   /** Outros jeitos de escrever o nome, para o Google e as IAs reconhecerem a empresa. */
   outrosNomes: ['Bélier Correspondente CAIXA', 'Belier'],
   descricao:
-    'A Bélier é correspondente CAIXA e assistente documental em Curitiba e Balneário Piçarras. Você escolhe a casa, a papelada é com a gente.',
+    'Correspondente CAIXA em Balneário Piçarras e Curitiba. Da simulação ao registro, a papelada é com a gente.',
   /** Título e resumo que aparecem no resultado do Google. */
   titulo: 'Bélier Correspondente CAIXA | Balneário Piçarras e Curitiba',
   resumo:
-    'Financiamento habitacional, consórcio, seguros e documentação do imóvel em Balneário Piçarras (SC) e Curitiba (PR). Fale com a Bélier no WhatsApp.',
+    'Financiamento de imóvel, consignado, documentação e registro em Balneário Piçarras (SC) e Curitiba (PR). Simulação gratuita com a Bélier, pelo WhatsApp.',
   site: 'https://belier.com.br/',
   instagram: 'belierassessoria',
   email: 'contato@belier.com.br',
 }
 
-/** Horário das unidades, igual ao do Perfil da Empresa no Google. Os `turnos` vão para a ficha que o Google lê. */
+/** Horário das duas cidades, que precisa ser igual ao do Perfil da Empresa no Google. Os `turnos` vão para a ficha que o Google lê. */
 export const horario = {
-  texto: 'Segunda a sexta, das 9h às 12h e das 13h às 18h',
-  turnos: [
-    { opens: '09:00', closes: '12:00' },
-    { opens: '13:00', closes: '18:00' },
-  ],
+  texto: 'Segunda a sexta, das 9h às 18h',
+  turnos: [{ opens: '09:00', closes: '18:00' }],
 }
 
 /** Cidades vizinhas atendidas por Balneário Piçarras, as mesmas do Perfil da Empresa no Google. */
@@ -28,7 +25,7 @@ export const regiao = ['Penha', 'Barra Velha', 'Navegantes', 'Itajaí', 'Balneá
 
 export const linksMenu = [
   { href: '#como', texto: 'Como funciona' },
-  { href: '#servicos', texto: 'Serviços' },
+  { href: '#quem', texto: 'Quem é a Bélier' },
   { href: '#duvidas', texto: 'Dúvidas' },
   { href: '#unidades', texto: 'Contato' },
 ]
@@ -62,6 +59,9 @@ export const unidades: [Unidade, ...Unidade[]] = [
   },
   { cidade: 'Curitiba', estado: 'Paraná', uf: 'PR', telefone: '(41) 99719-1103', whatsapp: '5541997191103' },
 ]
+
+/** Telefone que não quebra em duas linhas. */
+export const numero = ({ telefone }: Unidade) => telefone.replace(' ', '\u00a0')
 
 /** Canais da CAIXA que o site de um correspondente precisa mostrar (Resolução CMN 4.935/2021, art. 14, III). */
 export const canaisCaixa = [

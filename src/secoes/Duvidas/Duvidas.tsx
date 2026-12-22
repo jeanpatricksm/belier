@@ -11,7 +11,7 @@ export function Duvidas({ lista = duvidas }: { lista?: Duvida[] }) {
         <Titulo destaque="de começar">Antes</Titulo>
       </div>
       <div className={estilos.lista}>
-        {lista.map(({ pergunta, resposta, fonte }, i) => (
+        {lista.map(({ pergunta, resposta, fonte, pagina }, i) => (
           <details key={pergunta} open={i === 0}>
             <summary>
               <span>{pergunta}</span>
@@ -20,7 +20,15 @@ export function Duvidas({ lista = duvidas }: { lista?: Duvida[] }) {
                 <path d="M18 11.5v13M11.5 18h13" stroke={cores.marca} strokeWidth="2" />
               </svg>
             </summary>
-            <p>{resposta}</p>
+            <p>
+              {resposta}
+              {pagina && (
+                <>
+                  {' '}
+                  <a href={`/${pagina.slug}/`}>{pagina.texto}</a>
+                </>
+              )}
+            </p>
             {fonte && (
               <div className={estilos.fonte}>
                 <Fonte href={fonte} />

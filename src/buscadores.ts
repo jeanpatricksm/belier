@@ -1,8 +1,8 @@
 import { empresa, horario, regiao, unidades, type Unidade } from './dados/empresa'
-import { guias, type Guia } from './dados/guias'
+import { guias } from './dados/guias'
 import { paginas } from './dados/paginas'
 import { quem } from './dados/quem'
-import { documental, servicos } from './dados/servicos'
+import { servicos } from './dados/servicos'
 
 const { site } = empresa
 const idEmpresa = `${site}#empresa`
@@ -14,49 +14,40 @@ const cidade = ({ cidade, estado }: Unidade) => ({
   containedInPlace: { '@type': 'State', name: estado },
 })
 
-/** A cidade da unidade e as vizinhas que ela atende. */
-const cidadesDe = (unidade: Unidade) => [cidade(unidade), ...regiao.map((nome) => cidade({ ...unidade, cidade: nome }))]
+const vizinhas = regiao.map((nome) => cidade({ ...unidades[0], cidade: nome }))
 
-/** Ficha de uma página de assunto: diz qual serviço ela explica e que quem faz é a Bélier. */
-function fichaDoGuia({ slug, titulo, resumo, chamada, destaque }: Guia) {
+/** O que a página aberta tem de próprio: "Quem é a Bélier" fala da empresa, e as outras, de um serviço que ela faz. */
+function fichaDaPagina(slug?: string) {
+  const pagina = paginas.find((pagina) => pagina.slug === slug)
+  if (!pagina) return []
+  const { titulo, resumo } = pagina
   const url = `${site}${slug}/`
+  const ficha = {
+    '@type': 'WebPage',
+    '@id': url,
+    url,
+    name: titulo,
+    description: resumo,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': `${site}#site` },
+  }
+  if (slug === quem.slug) return [{ ...ficha, '@type': 'AboutPage', mainEntity: { '@id': idEmpresa } }]
+  if (guias.find((guia) => guia.slug === slug)?.explicacao) return [ficha]
   return [
-    {
-      '@type': 'WebPage',
-      '@id': url,
-      url,
-      name: titulo,
-      description: resumo,
-      inLanguage: 'pt-BR',
-      isPartOf: { '@id': `${site}#site` },
-      mainEntity: { '@id': `${url}#servico` },
-    },
+    { ...ficha, mainEntity: { '@id': `${url}#servico` } },
     {
       '@type': 'Service',
       '@id': `${url}#servico`,
-      name: `${chamada} ${destaque.replace('.', '')}`,
+      name: titulo.split(' | ')[0],
       description: resumo,
       provider: { '@id': idEmpresa },
-      areaServed: cidadesDe(unidades[0]),
+      areaServed: [...unidades.map(cidade), ...vizinhas],
     },
   ]
 }
 
-/** Ficha da página "Quem é a Bélier". */
-const fichaDeQuem = {
-  '@type': 'AboutPage',
-  '@id': `${site}${quem.slug}/`,
-  url: `${site}${quem.slug}/`,
-  name: quem.titulo,
-  description: quem.resumo,
-  inLanguage: 'pt-BR',
-  isPartOf: { '@id': `${site}#site` },
-  mainEntity: { '@id': idEmpresa },
-}
-
 /** Ficha da empresa em JSON-LD (schema.org), que o Google, o Bing e as IAs leem. Só repete o que já está na página. */
 export function fichaDaEmpresa(slug?: string) {
-  const guia = guias.find((guia) => guia.slug === slug)
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -88,7 +79,7 @@ export function fichaDaEmpresa(slug?: string) {
           areaServed: cidade(unidade),
           availableLanguage: 'pt-BR',
         })),
-        makesOffer: [...servicos, documental].map(({ titulo, texto }) => ({
+        makesOffer: servicos.map(({ titulo, texto }) => ({
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: titulo, description: texto },
         })),
@@ -106,7 +97,7 @@ export function fichaDaEmpresa(slug?: string) {
           telephone: telefone(unidade),
           email: empresa.email,
           parentOrganization: { '@id': idEmpresa },
-          areaServed: cidadesDe(unidade),
+          areaServed: [cidade(unidade), ...vizinhas],
           hasMap: unidade.mapa,
           geo: { '@type': 'GeoCoordinates', ...unidade.posicao },
           openingHoursSpecification: horario.turnos.map((turno) => ({
@@ -123,8 +114,7 @@ export function fichaDaEmpresa(slug?: string) {
             addressCountry: 'BR',
           },
         })),
-      ...(guia ? fichaDoGuia(guia) : []),
-      ...(slug === quem.slug ? [fichaDeQuem] : []),
+      ...fichaDaPagina(slug),
     ],
   }
 }

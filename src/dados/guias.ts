@@ -1,3 +1,10 @@
+import type { ComponentType } from 'react'
+import { Cartorio } from '../desenhos/Cartorio'
+import { Casa } from '../desenhos/Casa'
+import { Holerite } from '../desenhos/Holerite'
+import { Leilao } from '../desenhos/Leilao'
+import { Obra } from '../desenhos/Obra'
+import { Plano } from '../desenhos/Plano'
 import type { Duvida } from './duvidas'
 import { regiao, unidades } from './empresa'
 import { caixa } from './fontes'
@@ -15,14 +22,19 @@ export type Guia = {
   chamada: string
   destaque: string
   abertura: string
+  Desenho: ComponentType
   botao: string
   /** Mensagem que já vai escrita no WhatsApp. */
   mensagem: string
   fatos: { nome: string; texto: string }[]
   fonte?: string
+  /** Título da lista numerada. Sem ele, é "Como funciona, passo a passo". */
+  lista?: { titulo: string; destaque: string }
   passos: { nome: string; texto: string }[]
   separe: string[]
-  duvidas: Duvida[]
+  duvidas?: Duvida[]
+  /** Página que só explica uma regra, sem oferecer um serviço. */
+  explicacao?: boolean
 }
 
 const [picarras] = unidades
@@ -38,6 +50,7 @@ export const guias: Guia[] = [
     chamada: 'Financiamento de imóvel',
     destaque: 'em Balneário Piçarras.',
     abertura: `A Bélier é correspondente CAIXA na ${picarras.endereco}. Fazemos a simulação com você, conferimos os documentos e enviamos o processo. A decisão é sempre da CAIXA.`,
+    Desenho: Casa,
     botao: 'Fazer uma simulação',
     mensagem: 'Quero comprar um imóvel e gostaria de fazer uma simulação.',
     fatos: [
@@ -83,6 +96,7 @@ export const guias: Guia[] = [
     destaque: 'em Balneário Piçarras.',
     abertura:
       'Já tem o terreno, ou quer comprar o terreno e construir? A Bélier faz a simulação com você e organiza os documentos da obra para enviar à CAIXA.',
+    Desenho: Obra,
     botao: 'Falar sobre a minha obra',
     mensagem: 'Quero construir e gostaria de saber como funciona o financiamento.',
     fatos: [
@@ -120,20 +134,20 @@ export const guias: Guia[] = [
   },
   {
     slug: 'documentacao-imovel-balneario-picarras',
-    link: 'Documentação do imóvel',
+    link: 'Documentação e registro',
     titulo: 'Documentação de imóvel em Balneário Piçarras | Bélier',
     resumo:
-      'Matrícula, certidões, averbação e registro de imóvel em Balneário Piçarras e região. A Bélier cuida da parte de cartório e prefeitura por você.',
-    chamada: 'Documentação de imóvel',
-    destaque: 'em Balneário Piçarras.',
-    abertura:
-      'Comprou, vendeu ou construiu e precisa resolver os papéis? Como assistente documental, a Bélier cuida da parte de cartório e prefeitura por você.',
+      'Certidões, matrícula, averbação e registro de imóvel em Balneário Piçarras e região. A Bélier cuida da parte de cartório e prefeitura por você.',
+    chamada: 'Documentação e registro de imóvel,',
+    destaque: 'do começo ao fim.',
+    abertura: 'Comprou, vendeu ou construiu e precisa resolver os papéis? Cuidamos da parte de cartório e prefeitura por você.',
+    Desenho: Cartorio,
     botao: 'Falar sobre documentos',
     mensagem: 'Preciso de ajuda com a documentação de um imóvel.',
     fatos: [
-      { nome: 'Matrícula', texto: 'É o histórico do imóvel no cartório: quem é o dono e se há alguma dívida ou restrição.' },
       { nome: 'Certidões', texto: 'Mostram se existe pendência do vendedor ou do imóvel antes da compra.' },
-      { nome: 'Averbação', texto: 'Anota na matrícula o que mudou, como a construção de uma casa no terreno.' },
+      { nome: 'Matrícula', texto: 'É o histórico do imóvel: quem é o dono e se há dívida ou restrição.' },
+      { nome: 'Averbação', texto: 'Anota na matrícula o que mudou, como a construção de uma casa.' },
       { nome: 'Registro', texto: 'É o que passa o imóvel para o seu nome. Sem ele, a compra não está completa.' },
     ],
     passos: [
@@ -153,5 +167,136 @@ export const guias: Guia[] = [
         resposta: 'Falta a averbação da construção. Ela pede o habite-se da prefeitura e outros documentos, e vemos com você o que falta.',
       },
     ],
+  },
+  {
+    slug: 'emprestimo-consignado',
+    link: 'Consignado',
+    titulo: 'Empréstimo consignado em Piçarras e Curitiba | Bélier',
+    resumo:
+      'Empréstimo consignado da CAIXA para funcionário público e CLT, com a parcela descontada direto do salário. Fale com a Bélier, em Balneário Piçarras e Curitiba.',
+    chamada: 'Empréstimo consignado',
+    destaque: 'para funcionário público e CLT.',
+    abertura: 'A parcela é descontada direto do salário. Conte onde você trabalha, e vemos as condições para o seu caso.',
+    Desenho: Holerite,
+    botao: 'Fazer uma simulação',
+    mensagem: 'Quero fazer uma simulação de empréstimo consignado.',
+    // Convênio fica fora do texto a pedido da Bélier: cada caso é visto na conversa.
+    fatos: [
+      { nome: 'Funcionário público', texto: 'já efetivo no cargo.' },
+      { nome: 'CLT', texto: 'com carteira assinada.' },
+      { nome: 'Parcela fixa', texto: 'todo mês, descontada direto do salário.' },
+    ],
+    passos: [
+      { nome: 'Você conta onde trabalha', texto: 'Vemos se o consignado serve para o seu caso.' },
+      { nome: 'Simulação', texto: 'Mostramos o valor, o prazo e a parcela.' },
+      { nome: 'Documentos', texto: 'Você envia pelo WhatsApp, e conferimos tudo.' },
+      { nome: 'Análise', texto: 'A decisão é da CAIXA, e avisamos você.' },
+    ],
+    separe: ['RG e CPF', 'Comprovante de endereço', 'Contracheque'],
+  },
+  {
+    slug: 'imovel-de-leilao-caixa',
+    link: 'Imóvel de leilão',
+    titulo: 'Imóvel de leilão da CAIXA: crédito antes do lance | Bélier',
+    resumo:
+      'Quer financiar um imóvel de leilão da CAIXA? O crédito precisa estar aprovado antes da proposta. A Bélier cuida disso com você, em Piçarras e Curitiba.',
+    chamada: 'Imóvel de leilão:',
+    destaque: 'aprove o crédito antes do lance.',
+    abertura:
+      'Muitos imóveis da CAIXA podem ser financiados. Para fazer a proposta, o crédito precisa estar aprovado, e disso cuidamos com você.',
+    Desenho: Leilao,
+    botao: 'Aprovar meu crédito',
+    mensagem: 'Quero comprar um imóvel de leilão e preciso aprovar meu crédito.',
+    fatos: [
+      { nome: 'Crédito primeiro', texto: 'A CAIXA pede a aprovação antes da proposta.' },
+      { nome: 'Cada imóvel, uma regra', texto: 'O anúncio diz se ele aceita financiamento e FGTS.' },
+      { nome: 'O lance é seu', texto: 'Você faz a proposta nos canais indicados pela CAIXA.' },
+    ],
+    fonte: caixa.leilao,
+    passos: [
+      { nome: 'Você escolhe o imóvel', texto: 'Vemos no anúncio se ele aceita financiamento.' },
+      { nome: 'Simulação', texto: 'Mostramos parcela, prazo e entrada.' },
+      { nome: 'Análise de crédito', texto: 'Conferimos os documentos e enviamos para a CAIXA.' },
+      { nome: 'Seu lance', texto: 'Com o crédito aprovado, você faz a proposta.' },
+      { nome: 'Contrato', texto: 'Se você ganhar, o financiamento segue para a assinatura.' },
+    ],
+    separe: ['RG e CPF', 'Comprovante de renda', 'Comprovante de endereço', 'Link do imóvel, se já escolheu'],
+  },
+  {
+    slug: 'emprestimo-com-garantia-de-imovel',
+    link: 'Empréstimo com garantia',
+    titulo: 'Empréstimo com garantia de imóvel CAIXA | Bélier',
+    resumo:
+      'Empréstimo da CAIXA com o seu imóvel como garantia: a partir de R$ 50 mil, até 60% da avaliação, em até 20 anos. Fale com a Bélier, em Piçarras e Curitiba.',
+    chamada: 'Empréstimo com garantia',
+    destaque: 'do seu imóvel.',
+    abertura: 'Você usa o dinheiro como quiser: na empresa, na reforma ou para quitar dívidas com juros maiores. O imóvel entra como garantia.',
+    Desenho: Plano,
+    botao: 'Fazer uma simulação',
+    mensagem: 'Quero fazer uma simulação de empréstimo com garantia do meu imóvel.',
+    fatos: [
+      { nome: 'A partir de R$ 50 mil', texto: 'é o valor mínimo do empréstimo.' },
+      { nome: 'Até 60%', texto: 'do valor de avaliação do imóvel.' },
+      { nome: 'Até 20 anos', texto: 'para pagar.' },
+    ],
+    fonte: caixa.garantia,
+    passos: [
+      { nome: 'Simulação', texto: 'Você conta de quanto precisa. Mostramos parcela e prazo.' },
+      { nome: 'Documentos', texto: 'Você recebe a lista, seus e do imóvel, e conferimos tudo.' },
+      { nome: 'Análise do crédito', texto: 'A CAIXA analisa a sua renda.' },
+      { nome: 'Avaliação do imóvel', texto: 'A CAIXA vê quanto o imóvel vale.' },
+      { nome: 'Contrato e registro', texto: 'Você assina, e o contrato vai para o cartório.' },
+    ],
+    separe: ['RG e CPF', 'Comprovante de renda', 'Comprovante de endereço', 'Matrícula do imóvel'],
+    duvidas: [
+      {
+        pergunta: 'Posso perder o imóvel?',
+        resposta: 'Sim, se as parcelas não forem pagas. Por isso, vemos com você uma parcela que caiba na sua renda.',
+      },
+    ],
+  },
+  {
+    slug: 'fgts-na-compra-do-imovel',
+    link: 'FGTS na compra do imóvel',
+    titulo: 'FGTS na compra do imóvel: regras para usar | Bélier',
+    resumo:
+      'Quem pode usar o FGTS para comprar imóvel, diminuir a dívida ou pagar parte das parcelas: 3 anos de trabalho, outro imóvel, cidade e saque-aniversário.',
+    chamada: 'Use o seu FGTS',
+    destaque: 'para ter a sua casa.',
+    abertura:
+      'Ele pode entrar na compra ou ajudar depois, com o financiamento já em andamento. Veja as regras principais, e conferimos o seu caso com você.',
+    Desenho: Plano,
+    botao: 'Ver se posso usar',
+    mensagem: 'Quero saber se posso usar o meu FGTS para comprar um imóvel.',
+    fatos: [
+      { nome: 'Na compra', texto: 'Na entrada, à vista ou no consórcio, quando o caso permite.' },
+      { nome: 'Na dívida', texto: 'Diminui ou quita o financiamento. Dá para usar de novo a cada 2 anos.' },
+      { nome: 'Nas parcelas', texto: 'Paga até 80% de cada uma, durante 12 meses.' },
+    ],
+    fonte: caixa.fgts,
+    lista: { titulo: 'As regras', destaque: 'para comprar' },
+    passos: [
+      { nome: '3 anos de trabalho com FGTS', texto: 'Vale somar todos os empregos, e os anos não precisam ser seguidos.' },
+      {
+        nome: 'Sem outro financiamento',
+        texto: 'Você não pode ter um financiamento ativo pelo SFH, o Sistema Financeiro de Habitação, em nenhum lugar do país.',
+      },
+      {
+        nome: 'Sem outro imóvel na região',
+        texto: 'Você não pode ter imóvel residencial na cidade onde mora ou trabalha, nem nas vizinhas ou na mesma região metropolitana.',
+      },
+      {
+        nome: 'Um imóvel para você morar',
+        texto:
+          'Na cidade onde mora ou trabalha, em uma vizinha ou na mesma região metropolitana. Se você mora ali há até 1 ano, não pode ter imóvel residencial em nenhum lugar do país.',
+      },
+      { nome: 'Imóvel já comprado com FGTS', texto: 'É preciso esperar 3 anos para usar o FGTS de novo na compra dele.' },
+      {
+        nome: 'Atenção ao saque-aniversário',
+        texto: 'Se você antecipou parcelas, parte do saldo pode estar bloqueada. Você confere no aplicativo FGTS.',
+      },
+    ],
+    separe: ['RG e CPF', 'Carteira de trabalho', 'Extrato do FGTS', 'Comprovante de endereço', 'Declaração do Imposto de Renda'],
+    explicacao: true,
   },
 ]

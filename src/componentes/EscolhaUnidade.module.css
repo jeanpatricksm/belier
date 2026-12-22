@@ -31,7 +31,7 @@
 }
 
 .conteudo h2 {
-  margin: 0 0 8px;
+  margin: 0 0 4px;
   font: 400 29px/1.15 var(--serifa);
   letter-spacing: -0.02em;
 }
@@ -39,6 +39,20 @@
 .conteudo em {
   display: block;
   color: var(--ouro-texto);
+}
+
+.mensagem {
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.mensagem p {
+  margin: 8px 0 4px;
+  padding: 11px 14px;
+  border-radius: 16px 16px 4px;
+  background: var(--creme-fundo);
+  color: var(--marca);
 }
 
 .unidade {

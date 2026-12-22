@@ -41,22 +41,22 @@
 .partes {
   position: absolute;
   z-index: 4;
-  right: 24px;
+  right: 20px;
   bottom: 42px;
-  left: 334px;
+  left: 326px;
   display: flex;
-  gap: 10px;
+  gap: 8px;
   color: var(--tinta);
 }
 
 .partes button {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
   padding: 10px 0 8px;
   border: 0;
   background: none;
   color: inherit;
-  font: 600 13.5px/1.3 var(--sem-serifa);
+  font: 600 12.5px/1.3 var(--sem-serifa);
   text-align: left;
   cursor: pointer;
 }
@@ -130,7 +130,11 @@
     right: 20px;
     bottom: auto;
     left: 20px;
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .partes button {
+    font-size: min(12.5px, 3.5vw);
   }
 
   .pausar {

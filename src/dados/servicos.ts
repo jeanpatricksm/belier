@@ -1,69 +1,51 @@
-import type { ComponentType } from 'react'
-import { Cartao } from '../desenhos/Cartao'
-import { Casa } from '../desenhos/Casa'
-import { Holerite } from '../desenhos/Holerite'
-import { Plano } from '../desenhos/Plano'
-import { Seguro } from '../desenhos/Seguro'
-import { guias } from './guias'
+/** Um dos cartões abaixo do menu. */
+export type Cartao = { nome: string; resumo: string; slug?: string }
 
-export type Servico = {
-  aba: string
-  titulo: string
-  texto: string
-  separe: string[]
-  mensagem: string
-  /** Páginas de dados/guias.ts que explicam esse serviço. */
-  paginas?: string[]
-  Desenho: ComponentType
-}
-
-export const servicos: Servico[] = [
-  {
-    aba: 'Financiamento',
-    titulo: 'Financiamento habitacional',
-    texto: 'Para comprar pronto, novo ou usado, e para construir no seu terreno.',
-    separe: ['RG e CPF', 'Comprovante de renda', 'Comprovante de endereço', 'Documentos do imóvel'],
-    mensagem: 'Quero saber sobre financiamento habitacional.',
-    paginas: guias.map(({ slug }) => slug),
-    Desenho: Casa,
-  },
-  {
-    aba: 'Consórcio',
-    titulo: 'Consórcio de imóveis e de veículos',
-    texto: 'Sem juros, com taxa de administração. Para quem pode se planejar.',
-    separe: ['RG e CPF', 'Comprovante de renda', 'Valor da carta que você procura'],
-    mensagem: 'Quero saber sobre consórcio.',
-    Desenho: Plano,
-  },
-  {
-    aba: 'Seguros',
-    titulo: 'Seguro residencial e seguro de vida',
-    texto: 'Proteção para a casa e para as pessoas que moram nela.',
-    separe: ['RG e CPF', 'Endereço do imóvel', 'Quem você quer proteger'],
-    mensagem: 'Quero saber sobre seguros.',
-    Desenho: Seguro,
-  },
-  {
-    aba: 'Consignado',
-    titulo: 'Crédito consignado',
-    texto: 'A parcela é descontada direto do salário ou do benefício.',
-    separe: ['RG e CPF', 'Comprovante de endereço', 'Contracheque ou extrato do benefício'],
-    mensagem: 'Quero saber sobre crédito consignado.',
-    Desenho: Holerite,
-  },
-  {
-    aba: 'Conta e cartão',
-    titulo: 'Conta e cartão de crédito',
-    texto: 'Abertura de conta e pedido de cartão com alguém do seu lado.',
-    separe: ['RG e CPF', 'Comprovante de endereço', 'Comprovante de renda'],
-    mensagem: 'Quero abrir uma conta ou pedir um cartão.',
-    Desenho: Cartao,
-  },
+/** Os quatro cartões do topo do site. Sem `slug`, é a página inicial. */
+export const cartoes: Cartao[] = [
+  { nome: 'Financiamento', resumo: 'imóvel, terreno e obra' },
+  { nome: 'Consignado', resumo: 'funcionário público e CLT', slug: 'emprestimo-consignado' },
+  { nome: 'Documentação', resumo: 'registro e certidões', slug: 'documentacao-imovel-balneario-picarras' },
+  { nome: 'Outros serviços', resumo: 'consórcio, seguros, conta', slug: 'outros-servicos' },
 ]
 
-/** Serviço que não tem aba própria na página inicial. */
-export const documental: Pick<Servico, 'titulo' | 'texto' | 'paginas'> = {
-  titulo: 'Assistência documental para imóveis',
-  texto: 'Certidões, matrícula, escritura e registro do imóvel em cartório e prefeitura.',
-  paginas: ['documentacao-imovel-balneario-picarras'],
+export type Servico = {
+  titulo: string
+  texto: string
+  /** Páginas que explicam esse serviço (dados/paginas.ts). */
+  paginas: string[]
 }
+
+/** Tudo o que a Bélier faz, na página "Quem é a Bélier" e na ficha que o Google lê. */
+export const servicos: Servico[] = [
+  {
+    titulo: 'Financiamento habitacional',
+    texto: 'Para comprar imóvel pronto ou terreno e para construir.',
+    paginas: ['financiamento-imovel-balneario-picarras', 'financiamento-construcao-balneario-picarras', 'fgts-na-compra-do-imovel'],
+  },
+  {
+    titulo: 'Crédito para imóvel de leilão',
+    texto: 'A aprovação do crédito, antes do lance.',
+    paginas: ['imovel-de-leilao-caixa'],
+  },
+  {
+    titulo: 'Documentação e registro de imóvel',
+    texto: 'Certidões, matrícula e registro, em cartório e prefeitura.',
+    paginas: ['documentacao-imovel-balneario-picarras'],
+  },
+  {
+    titulo: 'Empréstimo consignado',
+    texto: 'Para funcionário público e CLT, com a parcela descontada direto do salário.',
+    paginas: ['emprestimo-consignado'],
+  },
+  {
+    titulo: 'Empréstimo com garantia de imóvel',
+    texto: 'O dinheiro é para usar como quiser, e o imóvel entra como garantia.',
+    paginas: ['emprestimo-com-garantia-de-imovel'],
+  },
+  {
+    titulo: 'Consórcio, seguros, conta e cartão',
+    texto: 'No mesmo atendimento, com a mesma equipe.',
+    paginas: ['outros-servicos'],
+  },
+]

@@ -1,9 +1,46 @@
 import { Logo } from '../../componentes/Logo'
-import { canaisCaixa, empresa, horario, linkWhatsApp, linksMenu, unidades } from '../../dados/empresa'
-import { paginas } from '../../dados/paginas'
+import { canaisCaixa, empresa, horario, linkWhatsApp, unidades } from '../../dados/empresa'
+import { paginasDe } from '../../dados/paginas'
 import estilos from './Rodape.module.css'
 
-/** Rodapé padrão com marca compacta, navegação e contato. Fora da página inicial, `raiz` é "/". */
+type Link = { href: string; texto: string }
+
+const paraPagina = ({ slug, link }: { slug: string; link: string }): Link => ({ href: `/${slug}/`, texto: link })
+
+const servicos: Link[] = [
+  { href: '/', texto: 'Financiamento' },
+  ...paginasDe([
+    'emprestimo-consignado',
+    'documentacao-imovel-balneario-picarras',
+    'imovel-de-leilao-caixa',
+    'emprestimo-com-garantia-de-imovel',
+    'outros-servicos',
+  ]).map(paraPagina),
+]
+
+const saibaMais = paginasDe([
+  'quem-e-a-belier',
+  'financiamento-imovel-balneario-picarras',
+  'financiamento-construcao-balneario-picarras',
+  'fgts-na-compra-do-imovel',
+]).map(paraPagina)
+
+function Lista({ titulo, links }: { titulo: string; links: Link[] }) {
+  return (
+    <>
+      <h2>{titulo}</h2>
+      <ul>
+        {links.map(({ href, texto }) => (
+          <li key={href}>
+            <a href={href}>{texto}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+/** Rodapé com a marca, os serviços, as páginas e o contato. Fora da página inicial, `raiz` é "/". */
 export function Rodape({ raiz = '' }: { raiz?: string }) {
   return (
     <footer className={estilos.rodape}>
@@ -16,19 +53,8 @@ export function Rodape({ raiz = '' }: { raiz?: string }) {
         </div>
 
         <nav className={estilos.coluna} aria-label="Rodapé">
-          <h2>Navegação</h2>
-          <ul>
-            {linksMenu.map(({ href, texto }) => (
-              <li key={href}>
-                <a href={raiz + href}>{texto}</a>
-              </li>
-            ))}
-            {paginas.map(({ slug, link }) => (
-              <li key={slug}>
-                <a href={`/${slug}/`}>{link}</a>
-              </li>
-            ))}
-          </ul>
+          <Lista titulo="Serviços" links={servicos} />
+          <Lista titulo="Saiba mais" links={saibaMais} />
         </nav>
 
         <div className={estilos.coluna}>

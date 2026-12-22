@@ -1,6 +1,6 @@
 # Bélier
 
-Página de apresentação da Bélier, correspondente CAIXA e assistente documental em Curitiba e Balneário Piçarras.
+Página de apresentação da Bélier, correspondente CAIXA em Balneário Piçarras e Curitiba.
 
 Página no ar: https://belier.com.br/
 
@@ -24,8 +24,9 @@ Todo push na `main` publica a página sozinho, pelo GitHub Actions.
 | Pasta | O que tem |
 | --- | --- |
 | `src/dados/` | Textos, telefones, serviços e dúvidas. Para mudar conteúdo, é só aqui |
+| `src/Estrutura.tsx` | O que toda página tem: menu, cartões dos serviços, contato e rodapé |
 | `src/secoes/` | Cada parte da página, com o estilo ao lado |
-| `src/secoes/Hero/animacao/` | Animação do iPhone e do trajeto. Tempos e frases ficam em `roteiro.ts` |
+| `src/secoes/Hero/animacao/` | Animação do iPhone e do trajeto. Tempos e títulos ficam em `roteiro.ts`, e a conversa em `src/dados/conversa.ts` |
 | `src/componentes/` | Peças repetidas: botão, título, logo, ícones |
 | `src/desenhos/` | Ilustrações dos serviços e do carrossel |
 | `src/estilos/` | Cores e estilo geral |
@@ -46,7 +47,7 @@ Seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0
 ## Google e IAs
 
 - Título e resumo do resultado de busca ficam em `src/dados/empresa.ts`.
-- As páginas de assunto (financiamento, construção e documentação) ficam em `src/dados/guias.ts`, e a "Quem é a Bélier" em `src/dados/quem.ts`. Cada uma vira um endereço próprio (`src/dados/paginas.ts`).
+- As páginas de assunto (financiamento, construção, documentação, consignado, leilão, garantia e FGTS) ficam em `src/dados/guias.ts`, a "Outros serviços" em `src/dados/outros.ts` e a "Quem é a Bélier" em `src/dados/quem.ts`. Cada uma vira um endereço próprio (`src/dados/paginas.ts`).
 - A ficha da empresa em JSON-LD (schema.org), o `robots.txt` e o `sitemap.xml` saem de `src/buscadores.ts` no `npm run build`.
 - `public/google12db5ed4e57f161e.html` prova ao Search Console que o site é da Bélier, e o outro `.txt` em `public/` é a chave do IndexNow (Bing). Não apagar.
 - Os textos com `fonte` usam regras da CAIXA. Ao conferir de novo, atualizar `conferidoEm` em `src/dados/fontes.ts`.

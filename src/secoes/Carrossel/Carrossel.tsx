@@ -3,7 +3,7 @@ import { classes } from '../../componentes/classes'
 import { PausarOuTocar, Seta } from '../../componentes/Icone'
 import { prefereMenosMovimento } from '../../componentes/movimento'
 import { linkWhatsApp } from '../../dados/empresa'
-import { perfis } from '../../dados/publico'
+import { opcoes } from '../../dados/opcoes'
 import estilos from './Carrossel.module.css'
 import { Fundo } from './Fundo'
 import { Leque } from './leque'
@@ -12,14 +12,14 @@ import { distanciaDoCentro, estiloDaCarta } from './posicao'
 
 const LARGURA_INICIAL = 292
 
-/** "Para quem é este atendimento": leque de cartões que dá para arrastar, clicar ou deixar passar sozinho. */
+/** "O que você quer fazer?": leque de cartões que dá para arrastar, clicar ou deixar passar sozinho. */
 export function Carrossel() {
   const secao = useRef<HTMLElement>(null)
   const palco = useRef<HTMLDivElement>(null)
   const leque = useRef<Leque>(null)
   const [{ atual, anterior }, setPosicao] = useState({ atual: 0, anterior: -1 })
   const [automatico, setAutomatico] = useState(true)
-  const perfil = perfis[atual]
+  const opcao = opcoes[atual]
 
   useEffect(() => {
     if (!secao.current || !palco.current) return
@@ -75,20 +75,21 @@ export function Carrossel() {
   return (
     <section
       ref={secao}
-      className={classes(estilos.secao, perfil.escuro && estilos.escura)}
-      style={{ '--destaque': perfil.destaque } as CSSProperties}
+      id="opcoes"
+      className={estilos.secao}
+      style={{ '--destaque': opcao.destaque } as CSSProperties}
       aria-roledescription="carrossel"
-      aria-label="Para quem é este atendimento"
+      aria-label="O que você quer fazer"
     >
-      <Fundo cor={perfil.fundo} />
+      <Fundo cor={opcao.fundo} />
       <div className={estilos.conteudo}>
         <h2 className={estilos.titulo}>
-          Para quem é <em>este atendimento?</em>
+          O que você <em>quer fazer?</em>
         </h2>
 
         <div ref={palco} className={estilos.palco}>
-          {perfis.map(({ nome, frase, Desenho }, i) => (
-            <article key={nome} data-carta={i} className={estilos.carta} style={estiloDaCarta(distanciaDoCentro(i, 0, perfis.length), LARGURA_INICIAL) as CSSProperties}>
+          {opcoes.map(({ nome, frase, Desenho }, i) => (
+            <article key={nome} data-carta={i} className={estilos.carta} style={estiloDaCarta(distanciaDoCentro(i, 0, opcoes.length), LARGURA_INICIAL) as CSSProperties}>
               <div className={estilos.moldura}>
                 <div className={estilos.desenho}>
                   <Desenho />
@@ -100,12 +101,12 @@ export function Carrossel() {
         </div>
 
         <div className={estilos.nomes}>
-          {perfis.map(({ nome }, i) => (
+          {opcoes.map(({ nome }, i) => (
             <NomeAnimado key={nome} nome={nome} estado={i === atual ? 'entrou' : i === anterior ? 'saiu' : 'fora'} />
           ))}
         </div>
         <div className={estilos.respostas}>
-          {perfis.map(({ nome, resposta }, i) => (
+          {opcoes.map(({ nome, resposta }, i) => (
             <p key={nome} className={classes(i === atual && estilos.visivel)}>
               {resposta}
             </p>
@@ -113,16 +114,22 @@ export function Carrossel() {
         </div>
 
         <div className={estilos.controles}>
-          <button type="button" aria-label="Anterior" onClick={() => andar(-1)}>
+          <button type="button" aria-label="Opção anterior" onClick={() => andar(-1)}>
             <Seta para="voltar" />
           </button>
-          <a href={linkWhatsApp(perfil.mensagem)}>Falar sobre isso</a>
-          <button type="button" aria-label="Próximo" onClick={() => andar(1)}>
+          <a href={linkWhatsApp(opcao.mensagem)}>Falar sobre isso</a>
+          <button type="button" aria-label="Próxima opção" onClick={() => andar(1)}>
             <Seta para="avancar" />
           </button>
+        </div>
+        <div className={estilos.rodape}>
           <button type="button" aria-label={automatico ? 'Pausar' : 'Passar sozinho'} onClick={() => setAutomatico(!automatico)}>
-            <PausarOuTocar tocando={automatico} />
+            <PausarOuTocar tocando={automatico} tamanho={18} />
           </button>
+          <span>
+            {atual + 1} de {opcoes.length}
+          </span>
+          {opcao.pagina && <a href={`/${opcao.pagina.slug}/`}>{opcao.pagina.texto}</a>}
         </div>
       </div>
     </section>

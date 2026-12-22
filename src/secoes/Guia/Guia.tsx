@@ -1,4 +1,5 @@
 import { Botao } from '../../componentes/Botao'
+import { classes } from '../../componentes/classes'
 import { ListaChecada } from '../../componentes/ListaChecada'
 import { Titulo } from '../../componentes/Titulo'
 import { linkWhatsApp } from '../../dados/empresa'
@@ -8,13 +9,13 @@ import estilos from './Guia.module.css'
 
 /** O conteúdo de uma página de assunto: resposta direta, números, passos e documentos. */
 export function Guia(guia: DadosGuia) {
-  const { mensagem, passos, separe } = guia
+  const { mensagem, lista = { titulo: 'Como funciona,', destaque: 'passo a passo' }, passos, separe, duvidas } = guia
   return (
     <>
       <Abertura {...guia} />
-      <section id="passos" className={estilos.caminho}>
+      <section id="passos" className={classes(estilos.caminho, !duvidas && estilos.semDuvidas)}>
         <div>
-          <Titulo destaque="passo a passo">Como funciona,</Titulo>
+          <Titulo destaque={lista.destaque}>{lista.titulo}</Titulo>
           <ol className={estilos.passos}>
             {passos.map(({ nome, texto }) => (
               <li key={nome}>

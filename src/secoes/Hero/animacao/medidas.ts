@@ -20,6 +20,7 @@ export function medir(raiz: HTMLElement, pecas: Pecas) {
 
   const origem = area.getBoundingClientRect()
   const pedido = mensagem[0].getBoundingClientRect()
+  const visivel = areaConversa.getBoundingClientRect()
   const digitacao = campo.getBoundingClientRect()
   const caixa = painel.getBoundingClientRect()
 
@@ -32,6 +33,11 @@ export function medir(raiz: HTMLElement, pecas: Pecas) {
       largura: pedido.width / escala,
       altura: pedido.height / escala,
       raio: 18 / escala,
+    },
+    /** de onde os documentos saem, no meio da conversa */
+    documentos: {
+      x: (pedido.left + pedido.width / 2 - origem.left) / escala,
+      y: (visivel.top + Math.min(visivel.height / 2, 190) - origem.top) / escala,
     },
     /** campo de digitar do iPhone, onde o ciclo recomeça */
     campo: {
@@ -47,7 +53,7 @@ export function medir(raiz: HTMLElement, pecas: Pecas) {
       alturas: mensagem.map((m) => m.offsetHeight),
       topos: mensagem.map((m) => m.offsetTop),
       /** no celular o iPhone aparece cortado: só conta a parte visível */
-      alturaVisivel: Math.min(areaConversa.clientHeight, Math.max(120, raiz.getBoundingClientRect().bottom - areaConversa.getBoundingClientRect().top - 6)),
+      alturaVisivel: Math.min(areaConversa.clientHeight, Math.max(120, raiz.getBoundingClientRect().bottom - visivel.top - 6)),
     },
   }
 }

@@ -6,6 +6,11 @@
   padding: clamp(72px, 8vw, 120px) var(--margem) 0;
 }
 
+/* sem a seção de dúvidas, é esta que dá o espaço até o contato */
+.semDuvidas {
+  padding-bottom: clamp(72px, 8vw, 120px);
+}
+
 .passos {
   margin: 36px 0 0;
   padding: 0;
