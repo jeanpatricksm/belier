@@ -1,0 +1,58 @@
+/*
+ * Passagem de uma página para outra, feita pelo navegador (view transitions). Onde não há suporte, a página abre direto.
+ * O menu e os cartões ficam parados, o cartão escuro desliza até o serviço escolhido, o conteúdo antigo some e o novo sobe.
+ * Os nomes (view-transition-name) estão em Navbar, Faixa e Abertura.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition {
+  background: var(--nevoa);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* os cartões têm fundo até o topo da página: o menu fica na frente */
+::view-transition-group(menu) {
+  z-index: 1;
+}
+
+/* :only-child é o que existe só em uma das duas páginas */
+::view-transition-old(root),
+::view-transition-old(*):only-child {
+  animation: sumir 0.16s ease-in both;
+}
+
+::view-transition-new(*):only-child {
+  animation: aparecer 0.4s ease-out 0.14s both;
+}
+
+::view-transition-new(root),
+::view-transition-new(desenho):only-child {
+  animation: subir 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.14s both;
+}
+
+@keyframes sumir {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}

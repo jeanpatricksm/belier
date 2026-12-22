@@ -5,6 +5,7 @@
   gap: 10px;
   padding: 108px var(--margem) 0;
   background: var(--nevoa);
+  view-transition-name: servicos;
 }
 
 .faixa a {
@@ -39,10 +40,17 @@
 .faixa a[aria-current] {
   background: var(--marca);
   color: #fff;
+  view-transition-name: servico-aberto;
 }
 
 .faixa a[aria-current] span {
   color: var(--texto-claro);
+}
+
+/* saindo do meio da página, os cartões estão fora da tela: aparecem com o conteúdo, em vez de descer do topo */
+:global([data-rolada]) .faixa,
+:global([data-rolada]) .faixa a {
+  view-transition-name: none;
 }
 
 @media (max-width: 920px) {
