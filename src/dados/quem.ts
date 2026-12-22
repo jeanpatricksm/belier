@@ -11,7 +11,7 @@ export const quem = {
   resumo:
     'A Bélier é correspondente CAIXA em Balneário Piçarras (SC) e Curitiba (PR). Veja o que fazemos, quem atende você, endereço, horário e WhatsApp.',
   apresentacao: 'A Bélier é correspondente CAIXA, com 9 anos de experiência em financiamento de imóvel.',
-  equipe: 'Temos uma equipe em cada região, em Balneário Piçarras e em Curitiba, preparada e disposta a ajudar você.',
+  equipe: 'Temos uma equipe em cada região, em Balneário Piçarras e em Curitiba, preparada e disposta a ajudar você. Pelo WhatsApp, atendemos o Brasil todo.',
   semAcento: 'Dá para escrever o nome com ou sem acento: Bélier ou Belier.',
   fatos: [
     { nome: '9 anos', texto: 'de experiência em financiamento de imóvel.' },

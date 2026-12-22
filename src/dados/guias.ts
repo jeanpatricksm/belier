@@ -38,7 +38,7 @@ export type Guia = {
 }
 
 const [picarras] = unidades
-const cidades = new Intl.ListFormat('pt-BR').format([picarras.cidade, ...regiao])
+const vizinhas = new Intl.ListFormat('pt-BR').format(regiao)
 
 export const guias: Guia[] = [
   {
@@ -46,10 +46,10 @@ export const guias: Guia[] = [
     link: 'Financiar um imóvel',
     titulo: 'Financiamento de imóvel em Balneário Piçarras | Bélier',
     resumo:
-      'Compre casa ou apartamento pela CAIXA em Balneário Piçarras e região. Simulação gratuita, documentos, FGTS e cada passo até a chave.',
+      'Compre casa ou apartamento pela CAIXA em Balneário Piçarras e em todo o Brasil. Simulação gratuita, documentos, FGTS e cada passo até a chave.',
     chamada: 'Financiamento de imóvel',
     destaque: 'em Balneário Piçarras.',
-    abertura: `A Bélier é correspondente CAIXA na ${picarras.endereco}. Fazemos a simulação com você, conferimos os documentos e enviamos o processo. A decisão é sempre da CAIXA.`,
+    abertura: `A Bélier é correspondente CAIXA na ${picarras.endereco}, e atende o Brasil todo pelo WhatsApp. Fazemos a simulação com você, conferimos os documentos e enviamos o processo. A decisão é sempre da CAIXA.`,
     Desenho: Casa,
     botao: 'Fazer uma simulação',
     mensagem: 'Quero comprar um imóvel e gostaria de fazer uma simulação.',
@@ -82,7 +82,7 @@ export const guias: Guia[] = [
       },
       {
         pergunta: 'Quais cidades vocês atendem?',
-        resposta: `Atendemos ${cidades}. A conversa começa pelo WhatsApp, então você não precisa morar perto.`,
+        resposta: `O Brasil todo, pelo WhatsApp. Nossa unidade fica em ${picarras.cidade}, perto de ${vizinhas}.`,
       },
     ],
   },
@@ -91,11 +91,11 @@ export const guias: Guia[] = [
     link: 'Construir no terreno',
     titulo: 'Financiamento para construir casa em Piçarras | Bélier',
     resumo:
-      'Construa no seu terreno com financiamento da CAIXA em Balneário Piçarras e região: até 80% da obra, até 35 anos. Veja os passos e os documentos.',
+      'Construa no seu terreno com financiamento da CAIXA em Balneário Piçarras e em todo o Brasil: até 80% da obra, até 35 anos. Veja os passos e os documentos.',
     chamada: 'Financiamento para construir',
     destaque: 'em Balneário Piçarras.',
     abertura:
-      'Já tem o terreno, ou quer comprar o terreno e construir? A Bélier faz a simulação com você e organiza os documentos da obra para enviar à CAIXA.',
+      'Já tem o terreno, ou quer comprar o terreno e construir? A Bélier faz a simulação com você e organiza os documentos da obra para enviar à CAIXA, em qualquer lugar do Brasil.',
     Desenho: Obra,
     botao: 'Falar sobre a minha obra',
     mensagem: 'Quero construir e gostaria de saber como funciona o financiamento.',
@@ -133,31 +133,35 @@ export const guias: Guia[] = [
     ],
   },
   {
-    slug: 'documentacao-imovel-balneario-picarras',
+    slug: 'documentacao-e-registro',
     link: 'Documentação e registro',
-    titulo: 'Documentação de imóvel em Balneário Piçarras | Bélier',
+    titulo: 'Documentação e registro em todo o Brasil | Bélier',
     resumo:
-      'Certidões, matrícula, averbação e registro de imóvel em Balneário Piçarras e região. A Bélier cuida da parte de cartório e prefeitura por você.',
-    chamada: 'Documentação e registro de imóvel,',
+      'Certidões, registro de imóvel, averbação e outros documentos, no Brasil todo. A Bélier, de Balneário Piçarras e Curitiba, cuida da papelada por você.',
+    chamada: 'Documentação e registro,',
     destaque: 'do começo ao fim.',
-    abertura: 'Comprou, vendeu ou construiu e precisa resolver os papéis? Cuidamos da parte de cartório e prefeitura por você.',
+    abertura: 'Precisa de uma certidão, de um registro ou de outro documento? Cuidamos da parte de cartório e prefeitura por você, no Brasil todo.',
     Desenho: Cartorio,
     botao: 'Falar sobre documentos',
-    mensagem: 'Preciso de ajuda com a documentação de um imóvel.',
+    mensagem: 'Preciso de ajuda com documentação.',
     fatos: [
-      { nome: 'Certidões', texto: 'Mostram se existe pendência do vendedor ou do imóvel antes da compra.' },
-      { nome: 'Matrícula', texto: 'É o histórico do imóvel: quem é o dono e se há dívida ou restrição.' },
-      { nome: 'Averbação', texto: 'Anota na matrícula o que mudou, como a construção de uma casa.' },
+      { nome: 'Certidões', texto: 'Buscamos a sua em qualquer cidade do Brasil.' },
       { nome: 'Registro', texto: 'É o que passa o imóvel para o seu nome. Sem ele, a compra não está completa.' },
+      { nome: 'Averbação', texto: 'Anota na matrícula do imóvel o que mudou, como a construção de uma casa.' },
+      { nome: 'E outros', texto: 'São muitos. Conte de qual você precisa, e vemos o caminho.' },
     ],
     passos: [
-      { nome: 'Você conta o caso', texto: 'Compra, venda, construção ou contrato para registrar.' },
-      { nome: 'Vemos o que falta', texto: 'Conferimos a matrícula e montamos a lista do que é preciso.' },
+      { nome: 'Você conta o caso', texto: 'De qual documento você precisa e de que cidade ele é.' },
+      { nome: 'Vemos o que falta', texto: 'Conferimos o que você já tem e montamos a lista do que é preciso.' },
       { nome: 'Buscamos os papéis', texto: 'Pedimos as certidões e o que depende do cartório e da prefeitura.' },
-      { nome: 'Encaminhamos o registro', texto: 'Acompanhamos até a conclusão e avisamos você a cada passo.' },
+      { nome: 'Acompanhamos até o fim', texto: 'Se precisar de registro, encaminhamos. Avisamos você a cada passo.' },
     ],
-    separe: ['RG e CPF', 'Endereço do imóvel', 'Matrícula ou escritura, se tiver', 'Contrato, se já assinou'],
+    separe: ['RG e CPF', 'O documento que você já tem', 'Endereço e matrícula, se for de imóvel', 'Contrato, se já assinou'],
     duvidas: [
+      {
+        pergunta: 'Vocês cuidam de documentos de outras cidades?',
+        resposta: 'Sim, do Brasil todo. Você envia tudo pelo WhatsApp e não precisa morar perto.',
+      },
       {
         pergunta: 'O contrato de financiamento precisa de registro?',
         resposta: 'Sim. Depois da assinatura, o contrato vai para o cartório de registro de imóveis. É isso que passa o imóvel para o seu nome.',
@@ -180,10 +184,10 @@ export const guias: Guia[] = [
     Desenho: Holerite,
     botao: 'Fazer uma simulação',
     mensagem: 'Quero fazer uma simulação de empréstimo consignado.',
-    // Convênio fica fora do texto a pedido da Bélier: cada caso é visto na conversa.
+    // Convênio aparece só no CLT, a pedido da Bélier: para funcionário público, cada caso é visto na conversa.
     fatos: [
       { nome: 'Funcionário público', texto: 'já efetivo no cargo.' },
-      { nome: 'CLT', texto: 'com carteira assinada.' },
+      { nome: 'CLT', texto: 'com carteira assinada, em empresa conveniada.' },
       { nome: 'Parcela fixa', texto: 'todo mês, descontada direto do salário.' },
     ],
     passos: [

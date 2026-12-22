@@ -11,7 +11,7 @@ const servicos: Link[] = [
   { href: '/', texto: 'Financiamento' },
   ...paginasDe([
     'emprestimo-consignado',
-    'documentacao-imovel-balneario-picarras',
+    'documentacao-e-registro',
     'imovel-de-leilao-caixa',
     'emprestimo-com-garantia-de-imovel',
     'outros-servicos',

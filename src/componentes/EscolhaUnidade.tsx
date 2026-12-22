@@ -51,6 +51,7 @@ export function EscolhaUnidade() {
             <small>{estado}</small>
           </a>
         ))}
+        <p className={estilos.dica}>Mora em outro lugar? Escolha qualquer uma.</p>
         <button type="button" className={estilos.voltar} onClick={fechar}>
           Voltar
         </button>

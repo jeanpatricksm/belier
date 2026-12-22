@@ -10,7 +10,7 @@ export function Hero() {
         <h1>
           Você escolhe a&nbsp;casa. <em>A papelada é com a gente.</em>
         </h1>
-        <p>A Bélier é correspondente CAIXA em Balneário Piçarras e Curitiba. Da simulação ao registro, você resolve tudo pelo WhatsApp.</p>
+        <p>A Bélier é correspondente CAIXA em Balneário Piçarras e Curitiba, e atende o Brasil todo. Da simulação ao registro, você resolve tudo pelo WhatsApp.</p>
         <div className={estilos.botoes}>
           <Botao href={linkWhatsApp('Quero fazer uma simulação.')}>Fazer uma simulação</Botao>
           <Botao href="#opcoes" claro>

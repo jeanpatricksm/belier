@@ -14,6 +14,8 @@ const cidade = ({ cidade, estado }: Unidade) => ({
   containedInPlace: { '@type': 'State', name: estado },
 })
 
+/** O atendimento pelo WhatsApp é para o país todo; as cidades entram também para as buscas locais. */
+const brasil = { '@type': 'Country', name: 'Brasil' }
 const vizinhas = regiao.map((nome) => cidade({ ...unidades[0], cidade: nome }))
 
 /** O que a página aberta tem de próprio: "Quem é a Bélier" fala da empresa, e as outras, de um serviço que ela faz. */
@@ -41,7 +43,7 @@ function fichaDaPagina(slug?: string) {
       name: titulo.split(' | ')[0],
       description: resumo,
       provider: { '@id': idEmpresa },
-      areaServed: [...unidades.map(cidade), ...vizinhas],
+      areaServed: [brasil, ...unidades.map(cidade), ...vizinhas],
     },
   ]
 }
@@ -71,7 +73,7 @@ export function fichaDaEmpresa(slug?: string) {
         description: empresa.descricao,
         email: empresa.email,
         sameAs: [`https://www.instagram.com/${empresa.instagram}/`],
-        areaServed: unidades.map(cidade),
+        areaServed: [brasil, ...unidades.map(cidade)],
         contactPoint: unidades.map((unidade) => ({
           '@type': 'ContactPoint',
           contactType: 'customer service',

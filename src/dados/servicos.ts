@@ -5,7 +5,7 @@ export type Cartao = { nome: string; resumo: string; slug?: string }
 export const cartoes: Cartao[] = [
   { nome: 'Financiamento', resumo: 'imóvel, terreno e obra' },
   { nome: 'Consignado', resumo: 'funcionário público e CLT', slug: 'emprestimo-consignado' },
-  { nome: 'Documentação', resumo: 'registro e certidões', slug: 'documentacao-imovel-balneario-picarras' },
+  { nome: 'Documentação', resumo: 'registro e certidões', slug: 'documentacao-e-registro' },
   { nome: 'Outros serviços', resumo: 'consórcio, seguros, conta', slug: 'outros-servicos' },
 ]
 
@@ -29,9 +29,9 @@ export const servicos: Servico[] = [
     paginas: ['imovel-de-leilao-caixa'],
   },
   {
-    titulo: 'Documentação e registro de imóvel',
-    texto: 'Certidões, matrícula e registro, em cartório e prefeitura.',
-    paginas: ['documentacao-imovel-balneario-picarras'],
+    titulo: 'Documentação e registro',
+    texto: 'Certidões, registros e outros documentos, em cartório e prefeitura.',
+    paginas: ['documentacao-e-registro'],
   },
   {
     titulo: 'Empréstimo consignado',

@@ -55,6 +55,13 @@
   color: var(--marca);
 }
 
+.dica {
+  margin: 2px 0 0;
+  color: var(--texto);
+  font-size: 15px;
+  text-align: center;
+}
+
 .unidade {
   padding: 14px 20px;
   border-radius: 18px;

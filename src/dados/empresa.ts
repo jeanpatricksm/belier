@@ -4,11 +4,11 @@ export const empresa = {
   /** Outros jeitos de escrever o nome, para o Google e as IAs reconhecerem a empresa. */
   outrosNomes: ['Bélier Correspondente CAIXA', 'Belier'],
   descricao:
-    'Correspondente CAIXA em Balneário Piçarras e Curitiba. Da simulação ao registro, a papelada é com a gente.',
+    'Correspondente CAIXA em Balneário Piçarras e Curitiba, para todo o Brasil. Da simulação ao registro, a papelada é com a gente.',
   /** Título e resumo que aparecem no resultado do Google. */
   titulo: 'Bélier Correspondente CAIXA | Balneário Piçarras e Curitiba',
   resumo:
-    'Financiamento de imóvel, consignado, documentação e registro em Balneário Piçarras (SC) e Curitiba (PR). Simulação gratuita com a Bélier, pelo WhatsApp.',
+    'Financiamento de imóvel, consignado, documentação e registro em Balneário Piçarras, Curitiba e todo o Brasil. Simulação gratuita com a Bélier, pelo WhatsApp.',
   site: 'https://belier.com.br/',
   instagram: 'belierassessoria',
   email: 'contato@belier.com.br',
