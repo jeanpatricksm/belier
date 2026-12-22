@@ -78,6 +78,7 @@ export function fichaDaEmpresa(slug?: string) {
         logo: `${site}img/icone-celular.png`,
         image: `${site}img/capa.jpg`,
         description: empresa.descricao,
+        email: empresa.email,
         sameAs: [`https://www.instagram.com/${empresa.instagram}/`],
         areaServed: unidades.map(cidade),
         contactPoint: unidades.map((unidade) => ({
@@ -103,6 +104,7 @@ export function fichaDaEmpresa(slug?: string) {
           url: site,
           image: `${site}img/capa.jpg`,
           telephone: telefone(unidade),
+          email: empresa.email,
           parentOrganization: { '@id': idEmpresa },
           areaServed: cidadesDe(unidade),
           hasMap: unidade.mapa,

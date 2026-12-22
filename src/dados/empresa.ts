@@ -11,6 +11,7 @@ export const empresa = {
     'Financiamento habitacional, consórcio, seguros e documentação do imóvel em Balneário Piçarras (SC) e Curitiba (PR). Fale com a Bélier no WhatsApp.',
   site: 'https://belier.com.br/',
   instagram: 'belierassessoria',
+  email: 'contato@belier.com.br',
 }
 
 /** Horário das unidades, igual ao do Perfil da Empresa no Google. Os `turnos` vão para a ficha que o Google lê. */

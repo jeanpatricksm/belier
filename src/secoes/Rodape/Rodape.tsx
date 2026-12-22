@@ -50,6 +50,7 @@ export function Rodape({ raiz = '' }: { raiz?: string }) {
           ))}
           <p className={estilos.unidade}>
             <span>{horario.texto}</span>
+            <a href={`mailto:${empresa.email}`}>{empresa.email}</a>
             <a href={`https://www.instagram.com/${empresa.instagram}/`} target="_blank" rel="noopener noreferrer">
               @{empresa.instagram}
             </a>

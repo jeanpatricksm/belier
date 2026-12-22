@@ -33,6 +33,7 @@ export const quem = {
       resposta:
         'Não. A Bélier é uma empresa contratada pela CAIXA como correspondente, para atender você e encaminhar o processo. A decisão é sempre da CAIXA.',
     },
+    { pergunta: 'Qual é o e-mail da Bélier?', resposta: `${empresa.email}, para ${picarras.cidade} e ${curitiba.cidade}.` },
     { pergunta: 'Qual é o Instagram da Bélier?', resposta: `@${empresa.instagram}.` },
   ] satisfies Duvida[],
 }
