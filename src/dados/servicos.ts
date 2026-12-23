@@ -21,7 +21,12 @@ export const servicos: Servico[] = [
   {
     titulo: 'Financiamento habitacional',
     texto: 'Para comprar imóvel pronto ou terreno e para construir.',
-    paginas: ['financiamento-imovel-balneario-picarras', 'financiamento-construcao-balneario-picarras', 'fgts-na-compra-do-imovel'],
+    paginas: [
+      'financiamento-imovel-balneario-picarras',
+      'minha-casa-minha-vida',
+      'financiamento-construcao-balneario-picarras',
+      'fgts-na-compra-do-imovel',
+    ],
   },
   {
     titulo: 'Crédito para imóvel de leilão',

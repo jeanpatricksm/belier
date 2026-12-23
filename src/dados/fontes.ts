@@ -12,5 +12,10 @@ export const caixa = {
   fgts: `${site}/Downloads/fgts-moradia/MANUAL_DA_MORADIA_PROPRIA_02_12_2025_V_035.pdf`,
 }
 
+const programa = 'https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida'
+
+/** Página do Ministério das Cidades com renda, valor do imóvel, desconto e quem pode participar do Minha Casa, Minha Vida. */
+export const ministerio = { minhaCasa: `${programa}/mcmv-fgts` }
+
 /** Quando essas regras foram conferidas. Ao conferir de novo, atualizar aqui. */
 export const conferidoEm = 'dezembro de 2026'

@@ -1,13 +1,14 @@
 import type { ComponentType } from 'react'
 import { Cartorio } from '../desenhos/Cartorio'
 import { Casa } from '../desenhos/Casa'
+import { Chave } from '../desenhos/Chave'
 import { Holerite } from '../desenhos/Holerite'
 import { Leilao } from '../desenhos/Leilao'
 import { Obra } from '../desenhos/Obra'
 import { Plano } from '../desenhos/Plano'
 import type { Duvida } from './duvidas'
 import { regiao, tituloDe, unidades } from './empresa'
-import { caixa } from './fontes'
+import { caixa, ministerio } from './fontes'
 
 /** Página própria sobre um assunto que as pessoas pesquisam no Google. */
 export type Guia = {
@@ -73,6 +74,7 @@ export const guias: Guia[] = [
         pergunta: 'Posso entrar no Minha Casa, Minha Vida?',
         resposta:
           'Famílias com renda bruta de até R$ 13 mil por mês podem se encaixar, para comprar imóvel novo ou usado ou para construir. As condições mudam com a renda e a cidade. Vemos isso na simulação.',
+        pagina: { slug: 'minha-casa-minha-vida', texto: 'Ver as faixas e quem pode participar' },
         fonte: caixa.minhaCasa,
       },
       {
@@ -83,6 +85,62 @@ export const guias: Guia[] = [
       {
         pergunta: 'Quais cidades vocês atendem?',
         resposta: `O Brasil todo, pelo WhatsApp. Nossa unidade fica em ${picarras.cidade}, perto de ${vizinhas}.`,
+      },
+    ],
+  },
+  {
+    slug: 'minha-casa-minha-vida',
+    link: 'Minha Casa, Minha Vida',
+    titulo: tituloDe('Minha Casa, Minha Vida'),
+    resumo:
+      'Renda familiar de até R$ 13 mil? Veja as faixas do Minha Casa, Minha Vida, o valor do imóvel e quem pode participar. Bélier, para o Brasil todo.',
+    chamada: 'Minha Casa, Minha Vida:',
+    destaque: 'descubra a sua faixa.',
+    abertura:
+      'O programa é para famílias com renda bruta de até R$ 13 mil por mês, para comprar imóvel novo ou usado ou para construir. Fazemos a simulação com você. A decisão é sempre da CAIXA.',
+    Desenho: Chave,
+    botao: 'Descobrir a minha faixa',
+    mensagem: 'Quero saber em qual faixa do Minha Casa, Minha Vida eu entro.',
+    // Em 17/12/2026 o Conselho do FGTS aprovou juros menores e imóveis mais caros nas Faixas 1 e 2, a partir de 2027: por isso, sem esses números aqui.
+    fatos: [
+      { nome: 'Até R$ 5 mil', texto: 'de renda: Faixas 1 e\u00a02. O valor máximo do imóvel muda conforme a cidade.' },
+      { nome: 'Até R$ 9,6 mil', texto: 'de renda: Faixa\u00a03. Imóvel de até R$\u00a0400\u00a0mil.' },
+      { nome: 'Até R$ 13 mil', texto: 'de renda: Classe Média. Imóvel de até R$\u00a0600\u00a0mil.' },
+      { nome: 'Até 35 anos', texto: 'para pagar, em todas as faixas.' },
+    ],
+    fonte: ministerio.minhaCasa,
+    passos: [
+      { nome: 'Simulação', texto: 'Você conta a renda da família e a cidade. Mostramos a faixa, a parcela e a entrada.' },
+      { nome: 'Escolha do imóvel', texto: 'Novo, usado ou para construir, dentro do valor da sua faixa.' },
+      { nome: 'Documentos', texto: 'Você recebe a lista do seu caso, e conferimos tudo antes de enviar.' },
+      { nome: 'Análise', texto: 'A CAIXA analisa o crédito e avalia o imóvel.' },
+      { nome: 'Contrato e registro', texto: 'Com tudo aprovado, você assina, e o contrato vai para o cartório.' },
+    ],
+    separe: ['RG e CPF', 'Comprovante de renda', 'Comprovante de endereço', 'Extrato do FGTS, se tiver'],
+    duvidas: [
+      {
+        pergunta: 'Quem pode participar?',
+        resposta:
+          'Famílias com renda dentro das faixas, sem outro imóvel e sem outro financiamento habitacional ativo. O crédito também precisa ser aprovado.',
+        fonte: ministerio.minhaCasa,
+      },
+      {
+        pergunta: 'Preciso me inscrever ou esperar sorteio?',
+        resposta:
+          'Para financiar, não. Você pode pedir a simulação a qualquer momento. A inscrição na prefeitura é para outra parte do programa, a das casas subsidiadas da Faixa\u00a01.',
+        fonte: ministerio.minhaCasa,
+      },
+      {
+        pergunta: 'Preciso dar entrada?',
+        resposta:
+          'Depende da renda, do imóvel e da cidade. Famílias com renda de até R$ 5 mil podem receber um desconto do programa, que diminui a entrada ou o valor financiado.',
+        fonte: ministerio.minhaCasa,
+      },
+      {
+        pergunta: 'Preciso ter FGTS?',
+        resposta: 'Não. Se você tem saldo, ele pode ajudar na entrada, dentro das regras.',
+        pagina: { slug: 'fgts-na-compra-do-imovel', texto: 'Ver as regras do FGTS' },
+        fonte: ministerio.minhaCasa,
       },
     ],
   },

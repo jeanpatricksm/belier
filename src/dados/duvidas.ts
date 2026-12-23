@@ -3,7 +3,7 @@ import { caixa } from './fontes'
 export type Duvida = {
   pergunta: string
   resposta: string
-  /** Página da CAIXA de onde veio a regra (dados/fontes.ts). */
+  /** Página oficial de onde veio a regra (dados/fontes.ts). */
   fonte?: string
   /** Página do site que explica melhor. */
   pagina?: { slug: string; texto: string }

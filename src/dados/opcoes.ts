@@ -42,6 +42,7 @@ export const opcoes: Opcao[] = [
     frase: 'Quero comprar meu primeiro imóvel.',
     resposta: 'Para renda familiar de até R$ 13 mil e imóvel de até R$ 600 mil, conforme a faixa. Mande uma mensagem e veja em qual você entra.',
     mensagem: 'Quero comprar meu primeiro imóvel pelo Minha Casa, Minha Vida.',
+    pagina: { slug: 'minha-casa-minha-vida', texto: 'Ver as faixas e as regras' },
     Desenho: Chave,
     fundo: '#F8E9CB',
     destaque: '#8F5A08',
@@ -78,8 +79,8 @@ export const opcoes: Opcao[] = [
   {
     nome: 'Reforma',
     frase: 'Quero reformar e ampliar minha casa.',
-    // Falta a resposta do gerente da CAIXA: até lá, o texto não promete que a Bélier faz.
-    resposta: 'Contamos quais são as opções e encaminhamos você.',
+    // Texto aprovado pela Livia: a CAIXA diz que o correspondente auxilia, quem contrata é o cliente. Não prometer mais que isso.
+    resposta: 'Explicamos o Reforma Casa Brasil e as outras opções, e ajudamos você a começar.',
     mensagem: 'Quero reformar e ampliar minha casa.',
     Desenho: Reforma,
     fundo: 'var(--gelo)',

@@ -21,6 +21,7 @@ const servicos: Link[] = [
 const saibaMais = paginasDe([
   'quem-e-a-belier',
   'financiamento-imovel-balneario-picarras',
+  'minha-casa-minha-vida',
   'financiamento-construcao-balneario-picarras',
   'fgts-na-compra-do-imovel',
 ]).map(paraPagina)
