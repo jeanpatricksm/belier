@@ -72,8 +72,11 @@ export const canaisCaixa = [
   { nome: 'Ouvidoria', telefone: '0800 725 7474' },
 ]
 
+/** Começo de toda mensagem pronta. */
+export const saudacao = 'Olá! Vim pelo site.'
+
 /** Link do WhatsApp, com a mensagem já escrita. Sem unidade, a pessoa escolhe na hora (componentes/EscolhaUnidade.tsx). */
 export function linkWhatsApp(mensagem?: string, unidade: Unidade = unidades[0]) {
-  const texto = mensagem ? `?text=${encodeURIComponent(`Olá! Vim pelo site. ${mensagem}`)}` : ''
+  const texto = mensagem ? `?text=${encodeURIComponent(`${saudacao} ${mensagem}`)}` : ''
   return `https://wa.me/${unidade.whatsapp}${texto}`
 }

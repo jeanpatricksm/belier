@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Aviso } from './componentes/Aviso'
 import { EscolhaUnidade } from './componentes/EscolhaUnidade'
 import { Faixa } from './secoes/Faixa/Faixa'
 import { Navbar } from './secoes/Navbar/Navbar'
@@ -27,6 +28,7 @@ export function Estrutura({ children, slug, servico }: Props) {
       </main>
       <Rodape raiz={raiz} />
       <EscolhaUnidade />
+      <Aviso />
     </>
   )
 }

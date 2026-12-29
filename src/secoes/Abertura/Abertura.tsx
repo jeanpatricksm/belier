@@ -10,7 +10,7 @@ type Props = Pick<Guia, 'chamada' | 'destaque' | 'abertura' | 'botao' | 'mensage
 /** Começo das páginas com endereço próprio: título, resposta direta, botão, desenho e fatos. */
 export function Abertura({ chamada, destaque, abertura, Desenho, botao, mensagem, fatos, fonte }: Props) {
   return (
-    <section className={estilos.abertura}>
+    <section data-secao="Abertura" className={estilos.abertura}>
       <div className={estilos.topo}>
         <div className={estilos.texto}>
           <h1>

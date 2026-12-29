@@ -33,7 +33,7 @@ export function Sobre() {
         </div>
       </section>
 
-      <section className={estilos.servicos}>
+      <section data-secao="O que a Bélier faz" className={estilos.servicos}>
         <Titulo destaque="a Bélier faz">O que</Titulo>
         <ul>
           {servicos.map(({ titulo, texto, paginas }) => (

@@ -6,7 +6,7 @@ import estilos from './Duvidas.module.css'
 
 export function Duvidas({ lista = duvidas }: { lista?: Duvida[] }) {
   return (
-    <section id="duvidas" className={estilos.secao}>
+    <section id="duvidas" data-secao="Dúvidas" className={estilos.secao}>
       <div className={estilos.titulo}>
         <Titulo destaque="de começar">Antes</Titulo>
       </div>

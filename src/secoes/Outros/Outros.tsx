@@ -7,7 +7,7 @@ import estilos from './Outros.module.css'
 export function Outros() {
   const { chamada, destaque, abertura, itens } = outros
   return (
-    <section className={estilos.secao}>
+    <section data-secao="Outros serviços" className={estilos.secao}>
       <h1>
         {chamada} <em>{destaque}</em>
       </h1>

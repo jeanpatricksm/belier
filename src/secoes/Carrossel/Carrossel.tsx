@@ -76,6 +76,7 @@ export function Carrossel() {
     <section
       ref={secao}
       id="opcoes"
+      data-secao="O que você quer fazer"
       className={estilos.secao}
       style={{ '--destaque': opcao.destaque } as CSSProperties}
       aria-roledescription="carrossel"

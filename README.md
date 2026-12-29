@@ -52,3 +52,12 @@ Seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0
 - A ficha da empresa em JSON-LD (schema.org), o `robots.txt` e o `sitemap.xml` saem de `src/buscadores.ts` no `npm run build`.
 - `public/google12db5ed4e57f161e.html` prova ao Search Console que o site é da Bélier, e o outro `.txt` em `public/` é a chave do IndexNow (Bing). Não apagar.
 - Os textos com `fonte` usam regras da CAIXA. Ao conferir de novo, atualizar `conferidoEm` em `src/dados/fontes.ts`.
+
+## Visitas e cliques
+
+- A contagem usa o Google Analytics e fica em `src/medicao.ts`. Sem o `codigo` preenchido, o site no ar não conta nada nem mostra o aviso.
+- `clique`: todo link, botão ou pergunta dentro de um `data-secao`, com `botao` e `secao`. Parte nova da página precisa de um `data-secao` para entrar na conta.
+- `whatsapp`: a ida para a conversa, com `cidade`, `assunto` e o botão de origem. É o resultado principal.
+- `botao`, `secao`, `cidade` e `assunto` precisam estar cadastrados no Analytics como dimensões personalizadas, com esses nomes.
+- O aviso fica em `src/componentes/Aviso.tsx` e a página de privacidade em `src/dados/privacidade.ts`. Ao mudar o que é contado, atualizar a página.
+- Para testar, `npm run dev` e olhar `dataLayer` no console: nada é enviado fora de belier.com.br.

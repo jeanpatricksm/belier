@@ -4,7 +4,7 @@ import estilos from './Depoimento.module.css'
 
 export function Depoimento() {
   return (
-    <section className={estilos.secao}>
+    <section data-secao="Avaliações" className={estilos.secao}>
       <blockquote className={estilos.principal}>
         “{depoimento.texto} <em>{depoimento.destaque}</em>”
       </blockquote>

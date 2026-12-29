@@ -4,7 +4,7 @@ import estilos from './Quem.module.css'
 
 export function Quem() {
   return (
-    <section id="quem" className={estilos.secao}>
+    <section id="quem" data-secao="Quem é a Bélier" className={estilos.secao}>
       <div className={estilos.simbolo}>
         <img src="/img/cifrao.webp" width="352" height="880" loading="lazy" alt="" />
       </div>

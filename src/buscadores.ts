@@ -1,6 +1,7 @@
 import { empresa, horario, regiao, unidades, type Unidade } from './dados/empresa'
 import { guias } from './dados/guias'
 import { paginas } from './dados/paginas'
+import { privacidade } from './dados/privacidade'
 import { quem } from './dados/quem'
 import { servicos } from './dados/servicos'
 
@@ -34,7 +35,7 @@ function fichaDaPagina(slug?: string) {
     isPartOf: { '@id': `${site}#site` },
   }
   if (slug === quem.slug) return [{ ...ficha, '@type': 'AboutPage', mainEntity: { '@id': idEmpresa } }]
-  if (guias.find((guia) => guia.slug === slug)?.explicacao) return [ficha]
+  if (slug === privacidade.slug || guias.find((guia) => guia.slug === slug)?.explicacao) return [ficha]
   return [
     { ...ficha, mainEntity: { '@id': `${url}#servico` } },
     {

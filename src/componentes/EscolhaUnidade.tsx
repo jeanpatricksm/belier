@@ -30,6 +30,7 @@ export function EscolhaUnidade() {
   return (
     <dialog
       ref={janela}
+      data-secao="Escolha da cidade"
       className={estilos.janela}
       aria-labelledby="escolha-unidade"
       // o conteúdo cobre a janela inteira: um clique direto nela é um clique fora

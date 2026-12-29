@@ -5,7 +5,7 @@ import estilos from './Hero.module.css'
 
 export function Hero() {
   return (
-    <section className={estilos.secao}>
+    <section data-secao="Abertura" className={estilos.secao}>
       <div className={estilos.texto}>
         <h1>
           Você escolhe a&nbsp;casa. <em>A papelada é com a gente.</em>

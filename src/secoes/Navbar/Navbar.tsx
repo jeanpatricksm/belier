@@ -16,7 +16,7 @@ export function Navbar({ raiz = '' }: { raiz?: string }) {
   }, [])
 
   return (
-    <header className={classes(estilos.barra, compacta && estilos.compacta)}>
+    <header data-secao="Menu" className={classes(estilos.barra, compacta && estilos.compacta)}>
       <div className={estilos.capsula}>
         <a className={estilos.marca} href={raiz || '#inicio'} aria-label={`${empresa.nome}, início`}>
           <Logo />

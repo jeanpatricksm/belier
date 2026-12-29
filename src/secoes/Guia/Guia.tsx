@@ -13,7 +13,7 @@ export function Guia(guia: DadosGuia) {
   return (
     <>
       <Abertura {...guia} />
-      <section id="passos" className={classes(estilos.caminho, !duvidas && estilos.semDuvidas)}>
+      <section id="passos" data-secao="Passo a passo" className={classes(estilos.caminho, !duvidas && estilos.semDuvidas)}>
         <div>
           <Titulo destaque={lista.destaque}>{lista.titulo}</Titulo>
           <ol className={estilos.passos}>

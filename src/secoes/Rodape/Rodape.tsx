@@ -1,6 +1,7 @@
 import { Logo } from '../../componentes/Logo'
 import { canaisCaixa, empresa, horario, linkWhatsApp, unidades } from '../../dados/empresa'
 import { paginasDe } from '../../dados/paginas'
+import { privacidade } from '../../dados/privacidade'
 import estilos from './Rodape.module.css'
 
 type Link = { href: string; texto: string }
@@ -44,7 +45,7 @@ function Lista({ titulo, links }: { titulo: string; links: Link[] }) {
 /** Rodapé com a marca, os serviços, as páginas e o contato. Fora da página inicial, `raiz` é "/". */
 export function Rodape({ raiz = '' }: { raiz?: string }) {
   return (
-    <footer className={estilos.rodape}>
+    <footer data-secao="Rodapé" className={estilos.rodape}>
       <div className={estilos.grade}>
         <div className={estilos.marca}>
           <a className={estilos.logo} href={raiz || '#inicio'} aria-label={`${empresa.nome}, início`}>
@@ -103,7 +104,9 @@ export function Rodape({ raiz = '' }: { raiz?: string }) {
           </a>
           .
         </p>
-        <p>Correspondente CAIXA</p>
+        <p>
+          <a href={`/${privacidade.slug}/`}>{privacidade.link}</a> <span aria-hidden="true">|</span> Correspondente CAIXA
+        </p>
       </div>
     </footer>
   )

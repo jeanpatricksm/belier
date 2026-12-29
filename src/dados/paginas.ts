@@ -1,11 +1,12 @@
 import { guias } from './guias'
 import { outros } from './outros'
+import { privacidade } from './privacidade'
 import { quem } from './quem'
 
 type Pagina = { slug: string; link: string; titulo: string; resumo: string }
 
 /** Páginas com endereço próprio, além da inicial. Entram no rodapé, no sitemap.xml e no build. */
-export const paginas: Pagina[] = [quem, ...guias, outros]
+export const paginas: Pagina[] = [quem, ...guias, outros, privacidade]
 
 /** Endereços que já estiveram no ar e para onde levam hoje. O build deixa um desvio em cada um: não apagar. */
 export const enderecosAntigos: Record<string, string> = {
