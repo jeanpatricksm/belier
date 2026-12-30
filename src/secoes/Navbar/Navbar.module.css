@@ -12,6 +12,12 @@
   view-transition-name: menu;
 }
 
+/* o menu é fixo: este é o lugar dele no começo da página */
+.espaco {
+  height: 104px;
+  background: var(--nevoa);
+}
+
 .capsula {
   position: relative;
   display: flex;
@@ -57,21 +63,84 @@
   transition: height var(--curva);
 }
 
-.links {
+.servicos {
   display: flex;
-  gap: 2px;
+  gap: clamp(18px, 2.4vw, 36px);
 }
 
-.links a {
-  padding: 9px 13px;
-  border-radius: 99px;
+.servicos a {
+  position: relative;
+  padding: 8px 0 10px;
+  border-radius: 4px;
   color: var(--marca);
   text-decoration: none;
-  transition: background-color 0.25s;
+  white-space: nowrap;
 }
 
-.links a:hover {
-  background: color-mix(in srgb, var(--marca) 7%, transparent);
+.servicos b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.servicos i {
+  font-style: normal;
+}
+
+.servicos span {
+  display: block;
+  max-width: 170px;
+  max-height: 1.4em;
+  overflow: hidden;
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 400;
+  transition:
+    max-width var(--curva),
+    max-height var(--curva),
+    opacity 0.2s;
+}
+
+/* o traço do serviço aberto, que também desliza de uma página para outra */
+.servicos a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--marca-suave);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.servicos a:hover::after {
+  transform: none;
+}
+
+.servicos a[aria-current]::after {
+  background: var(--ouro);
+  transform: none;
+  view-transition-name: servico-aberto;
+}
+
+.empresa {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.link {
+  color: var(--marca);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
 .falar {
@@ -93,7 +162,7 @@
 }
 
 .compacta .capsula {
-  max-width: 800px;
+  max-width: 1010px;
   height: 64px;
   padding: 0 12px 0 28px;
 }
@@ -106,17 +175,74 @@
   height: 50px;
 }
 
+.compacta .servicos span {
+  max-width: 0;
+  max-height: 0;
+  opacity: 0;
+}
+
+@media (max-width: 1220px) {
+  .link,
+  .servicos span {
+    display: none;
+  }
+
+  .compacta .capsula {
+    max-width: 780px;
+  }
+}
+
+/* no celular os serviços vão para uma linha embaixo do logo, que some ao rolar */
 @media (max-width: 820px) {
   .barra {
     top: 10px;
   }
 
-  .links {
-    display: none;
+  .espaco {
+    height: 136px;
   }
 
   .marca svg {
     height: 70px;
+  }
+
+  .servicos {
+    position: absolute;
+    top: 78px;
+    right: 0;
+    left: 0;
+    justify-content: space-between;
+    gap: 0;
+    border-bottom: 1px solid var(--linha);
+    transition:
+      opacity 0.2s,
+      visibility 0.2s;
+  }
+
+  .servicos a {
+    padding: 12px 0;
+  }
+
+  .servicos a::after {
+    bottom: -1px;
+  }
+
+  .servicos b {
+    font-size: clamp(11.5px, 3.55vw, 16px);
+    font-weight: 500;
+  }
+
+  .servicos a[aria-current] b {
+    font-weight: 600;
+  }
+
+  .servicos i {
+    display: none;
+  }
+
+  .compacta .servicos {
+    visibility: hidden;
+    opacity: 0;
   }
 
   .compacta .capsula {
@@ -132,7 +258,10 @@
 @media (prefers-reduced-motion: reduce) {
   .capsula,
   .capsula::before,
-  .marca svg {
+  .marca svg,
+  .servicos,
+  .servicos span,
+  .servicos a::after {
     transition: none;
   }
 }

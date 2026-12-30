@@ -59,7 +59,7 @@ function aoClicar({ target }: MouseEvent) {
   if (!alvo || !secao) return
 
   // o Analytics corta os textos em 100 letras
-  const botao = (alvo.ariaLabel ?? alvo.innerText).replace(/\s+/g, ' ').trim().slice(0, 100)
+  const botao = (alvo.dataset.botao ?? alvo.ariaLabel ?? alvo.innerText).replace(/\s+/g, ' ').trim().slice(0, 100)
   const clique: Clique = { botao, secao }
   gtag('event', 'clique', clique)
 

@@ -26,13 +26,6 @@ export const horario = {
 /** Cidades vizinhas atendidas por Balneário Piçarras, as mesmas do Perfil da Empresa no Google. */
 export const regiao = ['Penha', 'Barra Velha', 'Navegantes', 'Itajaí', 'Balneário Camboriú', 'Itapema']
 
-export const linksMenu = [
-  { href: '#como', texto: 'Como funciona' },
-  { href: '#quem', texto: 'Quem é a Bélier' },
-  { href: '#duvidas', texto: 'Dúvidas' },
-  { href: '#unidades', texto: 'Contato' },
-]
-
 export type Unidade = {
   cidade: string
   estado: string

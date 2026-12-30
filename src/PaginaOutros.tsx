@@ -4,7 +4,7 @@ import { Outros } from './secoes/Outros/Outros'
 
 export function PaginaOutros() {
   return (
-    <Estrutura slug={outros.slug} servico="Outros serviços">
+    <Estrutura slug={outros.slug} servico="Outros">
       <Outros />
     </Estrutura>
   )

@@ -24,7 +24,7 @@ Todo push na `main` publica a página sozinho, pelo GitHub Actions.
 | Pasta | O que tem |
 | --- | --- |
 | `src/dados/` | Textos, telefones, serviços e dúvidas. Para mudar conteúdo, é só aqui |
-| `src/Estrutura.tsx` | O que toda página tem: menu, cartões dos serviços, contato e rodapé |
+| `src/Estrutura.tsx` | O que toda página tem: menu com os serviços, contato e rodapé |
 | `src/secoes/` | Cada parte da página, com o estilo ao lado |
 | `src/secoes/Hero/animacao/` | Animação do iPhone e do trajeto. Tempos e títulos ficam em `roteiro.ts`, e a conversa em `src/dados/conversa.ts` |
 | `src/componentes/` | Peças repetidas: botão, título, logo, ícones |

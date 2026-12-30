@@ -1,12 +1,17 @@
-/** Um dos cartões abaixo do menu. */
-export type Cartao = { nome: string; resumo: string; slug?: string }
+type ItemMenu = {
+  nome: string
+  /** Resto do nome, que não cabe no celular. */
+  complemento?: string
+  resumo: string
+  slug?: string
+}
 
-/** Os quatro cartões do topo do site. Sem `slug`, é a página inicial. */
-export const cartoes: Cartao[] = [
+/** Os quatro serviços do menu. Sem `slug`, é a página inicial. */
+export const itensMenu: ItemMenu[] = [
   { nome: 'Financiamento', resumo: 'imóvel, terreno e obra' },
   { nome: 'Consignado', resumo: 'funcionário público e CLT', slug: 'emprestimo-consignado' },
   { nome: 'Documentação', resumo: 'registro e certidões', slug: 'documentacao-e-registro' },
-  { nome: 'Outros serviços', resumo: 'consórcio, seguros, conta', slug: 'outros-servicos' },
+  { nome: 'Outros', complemento: 'serviços', resumo: 'consórcio, seguros, conta', slug: 'outros-servicos' },
 ]
 
 export type Servico = {
